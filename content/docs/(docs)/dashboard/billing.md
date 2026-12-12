@@ -18,12 +18,12 @@ Team collaboration (invites, shared workspaces) depends on the **team owner’s 
 
 ## What you’ll see
 
-- **Current plan** — Free, Starter, Growth, or Pro.
-- **Usage** — accounts connected vs plan limit (Pro cap: **50**).
+- **Current plan** — Free, Creator or Agency (or a grandfathered Starter, Growth, Pro or Max plan).
+- **Usage** — accounts connected vs plan limit (Creator: **15**, Agency: **59** included, then $1/mo per extra account).
 - **Upgrade / Change plan** — Payment is handled by our provider; you return to Social0 when done.
 - **Cancel** — You keep access until the end of the billing period, then Free.
 
-Pro list price is **$49/mo**; early-adopter pricing may still appear in the app.
+Creator is **$29.90/mo** ($299/yr) and Agency **$59.90/mo** ($599/yr). See [Plans](/docs/billing/plans).
 
 ## Plans and collaboration
 
