@@ -23,7 +23,7 @@ Team collaboration (invites, shared workspaces) depends on the **team owner’s 
 - **Upgrade / Change plan** — Payment is handled by our provider; you return to Social0 when done.
 - **Cancel** — You keep access until the end of the billing period, then Free.
 
-Creator is **$29.90/mo** ($299/yr) and Agency **$59.90/mo** ($599/yr). See [Plans](/docs/billing/plans).
+Creator is **$29/mo** ($290/yr) and Agency **$59/mo** ($590/yr). See [Plans](/docs/billing/plans).
 
 ## Plans and collaboration
 

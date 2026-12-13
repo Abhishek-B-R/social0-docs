@@ -48,7 +48,7 @@ Team membership grants access to **all** workspaces in that team (invites are pe
 | Starter / Growth | Yes | No |
 | Pro | Yes | Yes |
 
-New customers get collaborative teams on **Agency** ($59.90/mo); grandfathered Pro plans keep them. Prices: [Plans](/docs/billing/plans). Confirm on [Billing](https://social0.app/dashboard/billing).
+New customers get collaborative teams on **Agency** ($59/mo); grandfathered Pro plans keep them. Prices: [Plans](/docs/billing/plans). Confirm on [Billing](https://social0.app/dashboard/billing).
 
 ## Roles & permissions
 
