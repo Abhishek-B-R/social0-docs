@@ -22,7 +22,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const docPages: MetadataRoute.Sitemap = source
     .getPages()
-    .filter((page) => !page.url.startsWith("/docs/self-host"))
     .map((page) => ({
     url: absoluteUrl(page.url),
     lastModified: now,

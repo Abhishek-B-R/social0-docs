@@ -54,16 +54,16 @@ const config = {
         destination: '/docs/api',
         permanent: true,
       },
-      // ponytail: self-host hidden while repo private
+      // The social0-cf app links to docs.social0.app/self-host/<platform>
       {
-        source: '/docs/self-host',
-        destination: '/docs',
-        permanent: false,
+        source: '/self-host',
+        destination: '/docs/self-host',
+        permanent: true,
       },
       {
-        source: '/docs/self-host/:path*',
-        destination: '/docs',
-        permanent: false,
+        source: '/self-host/:path*',
+        destination: '/docs/self-host/:path*',
+        permanent: true,
       },
     ];
   },

@@ -1,0 +1,41 @@
+---
+title: "Bluesky"
+description: Connect Bluesky to social0-cf with an App Password. No developer app needed.
+---
+
+{/* VIDEO: Connecting Bluesky to social0-cf, YouTube embed goes here */}
+
+Bluesky is the easiest platform. It takes about 2 minutes.
+
+## Steps
+
+1. Open Bluesky. Go to [bsky.app/settings/app-passwords](https://bsky.app/settings/app-passwords).
+2. Click **Add App Password**. Name it `social0`.
+3. Copy the password. You only see it once.
+4. In social0-cf, open **Connections**, find **Bluesky** and click **Connect**.
+5. Enter your **handle** (for example `you.bsky.social`) and the **App Password**.
+6. Click **Connect account**.
+
+Never use your main Bluesky password.
+
+## Test-mode limits
+
+There is no test mode. Bluesky has no developer app and no review.
+
+| Limit | Value | Source |
+| ----- | ----- | ------ |
+| Cost | Free | n/a |
+| Sign-ins | 30 per 5 minutes and 300 per day, per account | [Bluesky rate limits](https://docs.bsky.app/docs/advanced-guides/rate-limits) |
+| Writes | 5,000 points per hour and 35,000 per day. A new post costs 3 points | [Bluesky rate limits](https://docs.bsky.app/docs/advanced-guides/rate-limits) |
+| Images | Up to 4 per post, 1 MB each (the dashboard compresses larger photos for you) | [app.bsky.embed.images lexicon](https://github.com/bluesky-social/atproto/blob/main/lexicons/app/bsky/embed/images.json) (`maxSize: 1000000`) |
+| Video | Your email must be verified on Bluesky-hosted accounts | [Bluesky video docs](https://bsky.network/docs/about-bluesky-content/video/) |
+| Token life | Not stated in the docs | [atproto auth guide](https://atproto.com/guides/sdk-auth) |
+
+Bluesky's docs do not give a current video size or length limit. Keep videos short.
+
+## Troubleshooting
+
+- **"Invalid identifier or password":** use your handle without the `@`, and the App Password, not your main password.
+- **Sign-in rate limited:** wait a few minutes. Bluesky limits sign-ins per account.
+- **Video fails:** confirm your email in Bluesky settings.
+- **You changed or deleted the App Password:** make a new one and reconnect.

@@ -1,0 +1,47 @@
+---
+title: "Facebook Pages"
+description: Create your own Meta app and connect your Facebook Page to social0-cf.
+---
+
+{/* VIDEO: Connecting Facebook Pages to social0-cf, YouTube embed goes here */}
+
+About 15 minutes. social0-cf posts to **Pages**, not to personal profiles.
+
+## Before you start
+
+You need a Facebook Page where you can create content. Meta says the person must be able to do the Page tasks `CREATE_CONTENT`, `MANAGE` and `MODERATE` ([docs](https://developers.facebook.com/docs/pages-api/posts)). Meta does not say which Page role covers these. A Page admin is the safe choice.
+
+## Steps
+
+1. Go to [developers.facebook.com](https://developers.facebook.com) and click **My Apps > Create app**.
+2. Enter a name and email. Pick the use case **Manage everything on your Page**. Meta's wording changes, so pick the closest one.
+3. Add **Facebook Login** if it is not already there.
+4. In **Facebook Login > Settings**, paste the redirect URL into **Valid OAuth Redirect URIs**. In social0-cf, open **Connections > Facebook** and copy the exact URL:
+
+   ```text
+   https://<your-worker>.workers.dev/oauth/facebook/callback
+   ```
+5. Add the permissions `pages_show_list`, `pages_manage_posts` and `pages_read_engagement`.
+6. Open **App settings > Basic**. Copy the **App ID** and **App Secret**.
+7. Make sure you have a role on the app. The person who created it is an Administrator. To add someone else, open **App roles > Roles**. They accept at Facebook **Settings > Apps and Websites > Requests**. [Docs](https://developers.facebook.com/docs/development/build-and-test/app-roles).
+8. In social0-cf, paste the **App ID** and **App Secret** and save.
+9. Click **Connect account**. Approve, then pick the Page or Pages to connect.
+
+## Test-mode limits
+
+| Limit | Value | Source |
+| ----- | ----- | ------ |
+| Who can authorize | In Development mode, people with the Administrator, Developer or Tester role | [App roles](https://developers.facebook.com/docs/development/build-and-test/app-roles) |
+| Other people | Apps in Development mode can only request permissions from role users | [App modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) |
+| Visibility of dev-mode posts | Not stated in the docs. Meta says test data is only seen by role users, but it does not say this covers posts to a Page | [App modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) |
+| App Review | Mentioned only for Page Public Content Access, which applies to Pages you do not manage | [Pages API posts](https://developers.facebook.com/docs/pages-api/posts) |
+| Token life | A long-lived user token lasts about 60 days. A Page token made from it has no set expiry | [Long-lived tokens](https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived) |
+| Post rate limits and video limits | Not stated in the docs | n/a |
+
+## Troubleshooting
+
+- **"Invalid Scopes":** a permission name is wrong, or your app lacks that permission. Check step 5.
+- **"Insufficient Developer Role" or "Feature Unavailable":** you have no role on the app. See step 7.
+- **"Invalid redirect_uri":** the URL in Facebook Login settings must match the one social0-cf shows.
+- **Your Page is missing from the list:** you do not hold a role on that Page, or you did not tick it during approval. Connect again and tick it.
+- **"Sorry, this content isn't available" on a post:** the app is in Development mode and the viewer has no role. Test with a post you can delete, and check it while logged out.

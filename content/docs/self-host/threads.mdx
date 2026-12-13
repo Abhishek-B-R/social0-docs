@@ -1,0 +1,54 @@
+---
+title: "Threads"
+description: Create your own Meta app with the Threads use case and connect your account to social0-cf.
+---
+
+{/* VIDEO: Connecting Threads to social0-cf, YouTube embed goes here */}
+
+About 15 minutes. You leave the Meta app in **Development mode** and add yourself as a **Threads Tester**.
+
+## Steps
+
+1. Go to [developers.facebook.com](https://developers.facebook.com) and log in. Register as a developer if asked.
+2. Click **My Apps > Create app**.
+3. Enter an app name and email. Pick the **Threads** use case ("Access the Threads API"). The button labels in Meta's dashboard change often. Pick the closest one.
+4. Open **Settings** for the Threads use case. Copy the **Threads app ID** and **Threads app secret**.
+
+   > Meta apps have two IDs. Use the **Threads** app ID and secret, not the main app ID at the top of the page.
+5. Under **Client OAuth Settings**, paste the redirect URL into **Valid OAuth Redirect URIs**. In social0-cf, open **Connections > Threads** and copy the exact URL:
+
+   ```text
+   https://<your-worker>.workers.dev/oauth/threads/callback
+   ```
+6. Meta also lists a **Deauthorize callback URL** and a **Data deletion request URL**. Meta's docs don't say whether they are required in Development mode. Paste your Worker URL if the form blocks you.
+7. Add your permissions: `threads_basic` and `threads_content_publish`.
+8. Add yourself as a tester:
+   1. Open **App roles > Roles**.
+   2. Click **Add People** and pick **Threads Tester**.
+   3. Enter your Threads username and send the invite.
+9. Accept the invite. Open Threads on the web or in the app, go to **Account settings > Website permissions**, and accept the invite there.
+10. In social0-cf, paste the **Threads App ID** and **Threads App Secret** and save.
+11. Click **Connect account** and approve.
+
+## Test-mode limits
+
+| Limit | Value | Source |
+| ----- | ----- | ------ |
+| Who can connect | Without Advanced access for `threads_content_publish`, you can only post for Threads Testers on your app. That is you | [Threads posts](https://developers.facebook.com/docs/threads/posts) |
+| Other people | Users with no role can only grant permissions after App Review and publishing | [Threads get started](https://developers.facebook.com/docs/threads/get-started) |
+| Visibility of dev-mode posts | Not stated in the docs. Meta says test data is only seen by role users, but it does not say this covers posts to your own profile | [App modes](https://developers.facebook.com/docs/development/build-and-test/app-modes) |
+| Token life | Long-lived token lasts 60 days. It can be refreshed once it is 24 hours old, and it must not have expired | [Long-lived tokens](https://developers.facebook.com/docs/threads/get-started/long-lived-tokens) |
+| Posts per day | 250 in a rolling 24 hours. A carousel counts as 1 | [Threads posts](https://developers.facebook.com/docs/threads/posts) |
+| Text length | 500 characters | [Threads posts](https://developers.facebook.com/docs/threads/posts) |
+| Images | JPEG or PNG, up to 8 MB | [Threads posts](https://developers.facebook.com/docs/threads/posts) |
+| Video | MOV or MP4, up to 1 GB and 300 seconds | [Threads posts](https://developers.facebook.com/docs/threads/posts) |
+| Media URL | Must be publicly reachable, because Threads downloads it | [Threads posts](https://developers.facebook.com/docs/threads/posts) |
+
+If a token is not refreshed within 60 days, it dies and you must reconnect.
+
+## Troubleshooting
+
+- **"Matching code was not found or was already used":** the sign-in code was used twice or expired. Click **Connect account** again. [Docs](https://developers.facebook.com/docs/threads/get-started/get-access-tokens-and-permissions).
+- **"Invalid redirect_uri":** the redirect URL in your Meta app does not match the one social0-cf shows. Copy it again.
+- **"Insufficient Developer Role" or "Invalid Scopes":** you are not a Threads Tester yet, or you have not accepted the invite. Do steps 8 and 9.
+- **Invite not showing in Threads:** make sure you used the **Threads Tester** role, not the plain Tester role.

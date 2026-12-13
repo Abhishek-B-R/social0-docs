@@ -1,0 +1,70 @@
+---
+title: "Limits and FAQ"
+description: What social0-cf can and cannot do, and answers to common questions.
+---
+
+## Limits at a glance
+
+These come from each platform's official docs. Each platform page has the sources.
+
+| Platform | Key limit in test mode |
+| -------- | ---------------------- |
+| Bluesky | No developer app. 4 images per post, 1 MB each |
+| X | Pay-per-use. About $0.015 per post, $0.20 with a link |
+| LinkedIn | No review. Tokens last 60 days, so reconnect about every 2 months |
+| Threads | Only Threads Testers can connect. 250 posts a day |
+| Instagram | Public professional account added as tester. 100 API posts a day |
+| Facebook Pages | Only people with a role on the app can connect |
+| TikTok | Unaudited apps post as Only me, for up to 5 users a day |
+
+Cloudflare Free plan: 100,000 requests a day and 100 MB per upload. See [Deploy](/docs/self-host/deploy).
+
+## FAQ
+
+### Is it really free?
+
+Cloudflare is free for this. X is the exception: it charges per post. Cloudflare asks for a card to enable R2, but the free allowance covers one person.
+
+### Why do I need my own developer apps?
+
+Social platforms only let approved apps serve the public. An app in test mode is allowed to work for the people you add as testers. That is you. So you create the app and skip review.
+
+### Can my team or clients connect?
+
+No. In test mode only people with a role on your app can connect. social0-cf is built for one person. For teams, use [social0.app](https://social0.app).
+
+### Will my posts be public?
+
+On Bluesky, X and LinkedIn, yes. For Threads, Instagram and Facebook, Meta's docs do not say whether test-mode posts are visible to everyone. Test with one post. On TikTok, posts from unaudited apps are **Only me**.
+
+### Can I get TikTok posts public?
+
+Only if your app passes TikTok's audit. See [TikTok](/docs/self-host/tiktok).
+
+### Do I have to reconnect accounts?
+
+LinkedIn tokens last 60 days and cannot be refreshed by self-serve apps, so reconnect about every 60 days. Meta tokens last 60 days and can be refreshed. See each platform page.
+
+### What happens if I change `ENCRYPTION_KEY`?
+
+Every connected account breaks, because the tokens cannot be decrypted. Put the old key back, or reconnect them all.
+
+### Where is my data?
+
+In your own D1 database and R2 bucket. Nothing is sent to Social0.
+
+### How do I back up?
+
+Use `wrangler d1 export social0 --remote --output backup.sql`. Your media is in the `social0-media` R2 bucket.
+
+### How do I update?
+
+See [Deploy](/docs/self-host/deploy#update-to-a-new-version).
+
+### Which platforms are missing?
+
+YouTube, Pinterest and Mastodon. There is also no analytics, inbox or teams. [social0.app](https://social0.app) has more.
+
+### Where do I report problems?
+
+Open an issue at [github.com/indiefleet/social0-cf](https://github.com/indiefleet/social0-cf).
