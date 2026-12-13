@@ -1,0 +1,68 @@
+---
+title: "CLI and MCP for agents"
+description: Point the Social0 CLI and MCP server at your own social0-cf instance.
+---
+
+Your instance speaks the same `/v1` API as hosted Social0. So the [CLI](/docs/cli) and [MCP server](/docs/mcp) work with it. You only change the URL and the key.
+
+> Keys from social0.app do not work here. Use a key made on **your** instance.
+
+## Get an API key
+
+1. Log in to your instance.
+2. Open **Settings**.
+3. Create an API key and copy it. You only see it once. It starts with `sk_live_`.
+
+## CLI
+
+The npm package is named `social0`.
+
+```bash
+npm install -g social0
+export SOCIAL0_API_URL=https://<your-worker>.workers.dev
+social0 login
+```
+
+Paste your key when asked. Then try:
+
+```bash
+social0 whoami
+social0 accounts
+social0 publish --content "Hello from my own Social0" --platform bluesky
+```
+
+The CLI adds `/v1` to the URL for you. You can also pass `--api-url https://<your-worker>.workers.dev` on any command. For scripts, set `SOCIAL0_API_KEY` instead of running `login`.
+
+## MCP
+
+For Claude Code:
+
+```bash
+claude mcp add social0 \
+  -e SOCIAL0_API_URL=https://<your-worker>.workers.dev \
+  -e SOCIAL0_API_KEY=sk_live_your_key \
+  -- npx -y @social0/mcp
+```
+
+For Cursor, Claude Desktop and others, use this config:
+
+```json
+{
+  "mcpServers": {
+    "social0": {
+      "command": "npx",
+      "args": ["-y", "@social0/mcp"],
+      "env": {
+        "SOCIAL0_API_URL": "https://<your-worker>.workers.dev",
+        "SOCIAL0_API_KEY": "sk_live_your_key"
+      }
+    }
+  }
+}
+```
+
+Use this local setup. The hosted remote MCP at `mcp.social0.app` only talks to social0.app.
+
+## What works
+
+social0-cf supports accounts, posts, media and jobs. It has no teams, analytics or inbox, so those CLI and MCP commands will not work. See [Limits and FAQ](/docs/self-host/faq).

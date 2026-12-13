@@ -13,7 +13,6 @@ export function GET() {
   })
     .index()
     .split("\n")
-    .filter((line) => !line.includes("/docs/self-host"))
     .join("\n");
 
   const header = [

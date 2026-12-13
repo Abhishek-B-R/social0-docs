@@ -1,0 +1,77 @@
+---
+title: "Deploy to Cloudflare"
+description: Deploy social0-cf to your own Cloudflare account with one button or from your terminal.
+---
+
+{/* VIDEO: Deploying social0-cf to Cloudflare, YouTube embed goes here */}
+
+## Before you start
+
+- A free [Cloudflare account](https://dash.cloudflare.com/sign-up).
+- A card on that account. Cloudflare asks for one to enable R2. You will not be charged on the free allowance.
+- A GitHub account (for the button) or Node.js 20+ (for the terminal).
+
+## Option A: the Deploy to Cloudflare button
+
+1. Click [Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/indiefleet/social0-cf).
+2. Sign in to Cloudflare and GitHub when asked. Cloudflare copies the repo into your GitHub account.
+3. Cloudflare creates these for you:
+   - A Worker named `social0`
+   - A D1 database named `social0`
+   - An R2 bucket named `social0-media`
+4. It asks for two secrets:
+   - `ADMIN_PASSWORD`: the password you will use to log in. Pick a long one.
+   - `ENCRYPTION_KEY`: run `openssl rand -base64 32` in a terminal and paste the result.
+5. Click **Deploy**.
+
+> **Never change `ENCRYPTION_KEY` later.** It encrypts your platform tokens. If you change it, every connected account stops working and you must reconnect them all. Save it in a password manager.
+
+### First login
+
+1. Open `https://social0.<your-subdomain>.workers.dev`. Cloudflare shows the exact URL after the deploy.
+2. Log in with your `ADMIN_PASSWORD`.
+3. Open **Connections**. Each platform page shows the callback URL to copy. Follow the guide for the platform you want.
+
+## Option B: from your terminal
+
+```bash
+git clone https://github.com/indiefleet/social0-cf.git
+cd social0-cf
+npm install
+npm run setup
+```
+
+`npm run setup` opens the Cloudflare login if you are not signed in, asks for an admin password (or generates one), deploys (which creates the D1 database and R2 bucket), and sets both secrets.
+
+## Update to a new version
+
+Button users: pull the latest changes in your copy of the repo on GitHub. Cloudflare redeploys on push.
+
+Terminal users:
+
+```bash
+git pull
+npm install
+npm run deploy
+```
+
+Your posts, accounts and keys stay in D1 and R2. Updates do not touch them.
+
+## What the free plan gives you
+
+We measured these on the Workers Free plan.
+
+| Thing | Number |
+| ----- | ------ |
+| Publishing | Runs in Durable Object alarms, each with 30 s of CPU |
+| Streaming a 100 MB video upload | About 3 ms of CPU |
+| Largest upload | 100 MB per file on Free |
+| Requests | 100,000 per day |
+
+One person scheduling posts will not come close to these.
+
+## If something fails
+
+- **Deploy fails on R2:** add a card in Cloudflare under **Billing**, then retry.
+- **Login says wrong password:** the secret has a typo. Re-set it in **Workers & Pages > social0 > Settings > Variables and Secrets**.
+- **Accounts show "reconnect" after an update:** `ENCRYPTION_KEY` changed. Put the old value back.

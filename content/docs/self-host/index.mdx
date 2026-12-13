@@ -1,120 +1,56 @@
 ---
-title: "Self-hosting Social0"
-description: Social0 is available at social0.app — sign up free, no setup required.
+title: "Social0 for Cloudflare"
+description: A free, open-source, single-user Social0 that you deploy to your own Cloudflare account.
 ---
 
-## Overview
+## What it is
 
-Social0 is available at [social0.app](https://social0.app). [Sign up free](https://social0.app) — no setup required.
+**social0-cf** is a free, open-source edition of Social0 for one person. You deploy it to your own Cloudflare account. It schedules and publishes posts to your own social accounts.
 
-See [plans and pricing](https://social0.app/pricing) for paid tiers.
+It runs as one Worker, with a D1 database, an R2 bucket for media, and Durable Objects for publishing. The code is at [github.com/indiefleet/social0-cf](https://github.com/indiefleet/social0-cf).
 
-{/* ponytail: self-host hidden while repo private
-## Overview
+## Is this really self-hosting?
 
-**[social0.app](https://social0.app)** is the hosted product. Its current production codebase is **not** open source.
+Cloudflare is a company, so it is not "self-hosting" in the old sense of your own server. A better word is **self-deploy**.
 
-What you can self-host is the **open-source Social0 v1** edition — a Next.js monolith published as [social0-selfhost](https://github.com/Abhishek-B-R/social0-selfhost) (AGPL-3.0; package name `social0-v1`). It includes a dashboard, REST `/v1`, and works with the public [CLI](/docs/cli) and [MCP](/docs/mcp) packages when you point them at your instance.
+- It is your code, running in your Cloudflare account.
+- It is your database and your media bucket.
+- You use your own developer app keys for each platform.
+- Nothing goes through Social0. We never see your posts, tokens or keys.
 
-| | Hosted ([social0.app](https://social0.app)) | Self-host ([social0-selfhost](https://github.com/Abhishek-B-R/social0-selfhost)) |
-|--|---------------------------------------------|----------------------------------------------------------------------------------|
-| Source | Closed / proprietary | Open (AGPL-3.0; package `social0-v1`) |
-| Stack | Current SaaS app (private) | Next.js monolith (OpenNext → Workers or Node) |
-| Billing | SaaS plans | Turn off with `BILLING_ENABLED=false` for unlimited self-host limits |
-| Growth automation | Auto-repost / auto-plug on hosted | **Not implemented** in v1 cron (jobs no-op) |
-| Updates | Automatic | You pull and redeploy |
+## What's included
 
-Core compose, schedule, publish, connections, and REST `/v1` work on self-host. It is **not** a 1:1 clone of every hosted feature — don’t expect full parity with social0.app.
+- Bluesky, X, LinkedIn (personal profile), Threads, Instagram (professional account) and Facebook Pages
+- TikTok (video posts only)
+- A composer, scheduling and a calendar
+- Image and video uploads
+- An API key, so you can use the [Social0 CLI and MCP](/docs/self-host/agents) against your own instance
 
-Clone only `https://github.com/Abhishek-B-R/social0-selfhost.git` (a `social0-v1` GitHub path is not the public repo).
+## What's not included
 
-## Cost (typical)
+- Teams and workspaces
+- Analytics
+- Inbox (comments and DMs)
+- YouTube, Pinterest and Mastodon
 
-You can keep data services on free tiers. The usual paid line item is Cloudflare Workers:
+## Cost
 
-| Piece | Typical cost |
-|-------|----------------|
-| **Cloudflare Workers Paid** | ~**$5/month** — preferred path for the full app Worker (~4 MiB gzip) |
-| **Postgres** | Free tier (e.g. Neon, Supabase) is enough to start |
-| **Upstash Redis** | Free REST database is enough for small instances |
-| **Cloudflare R2** | Free allowance for media; pay only if you exceed it |
-| **Domain** | Whatever you already pay (or Cloudflare DNS) |
+| Item | Cost |
+| ---- | ---- |
+| Cloudflare Workers Free plan | $0 |
+| D1, R2 and Durable Objects free allowances | $0 |
+| Cloudflare account | Free, but Cloudflare asks for a card to enable R2 |
+| X posting | Not free. X charges per post. See [X](/docs/self-host/x) |
+| Everything else | $0 |
 
-Workers **Free** is fine for the **cron-only** Worker if the app runs on Docker/Node elsewhere. The full app Worker usually needs Workers Paid unless you [trim unused platforms](https://github.com/Abhishek-B-R/social0-selfhost/blob/main/docs/prompts/workers-free-trim-platforms.md).
+## How it differs from hosted Social0
 
-## Who it's for
+You connect each platform with **your own developer app**, and you leave that app in test mode. You add your own account as a tester. This means no app review, but it also means only you can connect. See [Limits and FAQ](/docs/self-host/faq).
 
-- People comfortable with env vars, OAuth apps, and a public HTTPS URL
-- Operators who already use Cloudflare (Workers, R2, DNS)
-- Contributors to the open [social0-selfhost](https://github.com/Abhishek-B-R/social0-selfhost) repo
+> Need teams, more platforms or no setup at all? Use [social0.app](https://social0.app).
 
-If you only want to schedule posts, use [social0.app](https://social0.app).
+## Start here
 
-## Pick an install path
-
-| Path | Best for | Entry |
-|------|----------|-------|
-| **Cloudflare (preferred)** | Fewest moving parts — app, cron, R2, DNS in one account | [Requirements](/docs/self-host/requirements) → `npm run self-host` |
-| **Docker + Node** | Railway, Fly, Render, VPS | [Docker](/docs/self-host/docker) + cron Worker |
-| **Local development** | Trying the UI or contributing | [Development](/docs/self-host/development) |
-
-### Cloudflare (preferred)
-
-```bash
-git clone https://github.com/Abhishek-B-R/social0-selfhost.git
-cd social0-selfhost
-cp .env.self-host.example .env.self-host
-# Edit: APP_DOMAIN, DATABASE_URL, Upstash Redis, Google and/or Resend, R2_*
-npm install
-npm run self-host
-```
-
-Then add your hostname under **Workers → social0 → Domains**.
-
-The script provisions R2, Hyperdrive, queues, and deploys the app Worker plus the cron Worker.
-
-### Docker + Node
-
-Run the Next.js app anywhere Node/Docker runs. You still need external Postgres, Upstash Redis, R2, and the small cron Worker (Cloudflare Free works for cron-only).
-
-```bash
-OUTPUT_STANDALONE=1 docker build -t social0 .
-docker run --env-file .env.local -p 3000:3000 social0
-```
-
-See [Docker](/docs/self-host/docker) and [Reverse proxy](/docs/self-host/reverse-proxy).
-
-### Local development
-
-```bash
-cp .env.example .env.local
-docker compose up -d
-npm install && npm run db:migrate && npm run dev
-```
-
-See [Development](/docs/self-host/development) and [Docker Compose](/docs/self-host/docker-compose).
-
-## Stack at a glance
-
-| Component | Technology |
-|-----------|------------|
-| App | Next.js monolith (OpenNext → Cloudflare Workers, or Node standalone) |
-| Database | Postgres (free-tier hosts work) |
-| Sessions / rate limits | Upstash Redis REST (free tier works) |
-| Media | Cloudflare R2 |
-| Schedules | Cloudflare Worker cron (~every 5 minutes) + queue |
-
-## After deploy
-
-1. Review [Requirements](/docs/self-host/requirements) and [Configuration](/docs/self-host/configuration)
-2. Sign in, connect platforms, create an API key on **your** instance
-3. Point [CLI and MCP](/docs/self-host/mcp-cli) at `https://your-domain.com/v1`
-4. Schedule a test post — cron publishes within a few minutes
-
-## Related
-
-- [GitHub — social0-selfhost](https://github.com/Abhishek-B-R/social0-selfhost)
-- [Contributing](/docs/self-host/contributing)
-- [REST API](/docs/api) (path shapes; use your own host)
-- [Troubleshooting](/docs/self-host/troubleshooting)
-*/}
+1. [Deploy to Cloudflare](/docs/self-host/deploy). It takes about 5 minutes.
+2. Connect a platform. [Bluesky](/docs/self-host/bluesky) is the quickest, at about 2 minutes.
+3. Write a post and schedule it.

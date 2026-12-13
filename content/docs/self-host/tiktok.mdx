@@ -1,0 +1,55 @@
+---
+title: "TikTok"
+description: Create your own TikTok developer app and connect your account to social0-cf. Video posts only.
+---
+
+{/* VIDEO: Connecting TikTok to social0-cf, YouTube embed goes here */}
+
+About 15 minutes. social0-cf posts **videos only** to TikTok. Because your app is not audited, posts are **Only me** (private).
+
+> TikTok's developer site was unreachable when we wrote this page. The limits below come from TikTok's official pages as shown in search results, not from a full read. Check [TikTok's content sharing guidelines](https://developers.tiktok.com/doc/content-sharing-guidelines) before you rely on them.
+
+## Steps
+
+1. Go to [developers.tiktok.com](https://developers.tiktok.com) and log in with your TikTok account. Register as a developer.
+2. Open **Manage apps** and click **Connect an app**. Fill in the app name, icon, category and description. Add Terms of Service and Privacy Policy URLs. Any public page you control works. Pick **Web** as the platform.
+3. Add the products **Login Kit** and **Content Posting API**.
+4. Request the scopes `user.info.basic`, `video.publish` and `video.upload`.
+5. Set the **Redirect URI**. In social0-cf, open **Connections > TikTok** and copy the exact URL:
+
+   ```text
+   https://<your-worker>.workers.dev/oauth/tiktok/callback
+   ```
+6. Add yourself as a tester. Switch the app to **Sandbox** (the toggle next to the app name), open **Sandbox settings**, and under **Target users** click **Add account**. Log in to your TikTok account and accept the terms. [Docs](https://developers.tiktok.com/doc/add-a-sandbox).
+7. Copy the **Client key** and **Client secret** from the **Credentials** section.
+8. In social0-cf, paste them into **Client key** and **Client secret** and save.
+9. In the TikTok app, set your account to **private**: **Settings and privacy > Privacy > Private account**.
+10. Click **Connect account** and approve.
+
+TikTok's portal changes often. If a label differs, look for the nearest match.
+
+## Test-mode limits
+
+| Limit | Value | Source |
+| ----- | ----- | ------ |
+| Visibility | Unaudited apps can only post as **Only me**. To lift this, your app must be audited | [Content sharing guidelines](https://developers.tiktok.com/doc/content-sharing-guidelines) |
+| Account setting | The TikTok account must be private when you post | [Content sharing guidelines](https://developers.tiktok.com/doc/content-sharing-guidelines) |
+| Users | An unaudited app lets up to 5 users post in 24 hours. That is plenty for one person | [Content sharing guidelines](https://developers.tiktok.com/doc/content-sharing-guidelines) |
+| Posts per day | Around 15 per creator account, and it varies | [Direct Post reference](https://developers.tiktok.com/doc/content-posting-api-reference-direct-post) |
+| Start-a-post rate | 6 requests per minute per user | [Rate limits](https://developers.tiktok.com/doc/tiktok-api-v2-rate-limit) |
+| Upload size | Up to 4 GB. Files are sent in chunks of 5 to 64 MB | [Media transfer guide](https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide) |
+| Formats | MP4, MOV, WebM | [Media transfer guide](https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide) |
+| Length | 3 minutes for every creator. Some creators can post 5 or 10 | [Media transfer guide](https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide) |
+| Token life | TikTok's pages disagree (24 hours or 2 hours for access, up to 365 days for refresh). They tell you to read the expiry from the response | [Token management](https://developers.tiktok.com/doc/oauth-user-access-token-management) |
+| Sandbox and public posting | "Sandbox mode does not offer access to Content Posting API for public videos" | [Sandbox](https://developers.tiktok.com/doc/add-a-sandbox) |
+
+After posting, you can make a video public yourself in the TikTok app by setting that post to **Everyone**, if your account is no longer private. [Docs](https://developers.tiktok.com/doc/content-sharing-guidelines).
+
+## Troubleshooting
+
+- **`unaudited_client_can_only_post_to_private_accounts`:** your TikTok account is not private. Make it private (step 9). [Docs](https://developers.tiktok.com/doc/content-posting-api-reference-direct-post).
+- **`spam_risk_too_many_posts`:** you hit the daily post cap. Try tomorrow.
+- **`reached_active_user_cap`:** too many users posted in 24 hours through your app.
+- **`privacy_level_option_mismatch`:** the privacy option is not one TikTok allows for your account. Use **Only me**.
+- **`url_ownership_unverified`:** TikTok tried to pull a video from a URL you have not verified. Open an issue on [GitHub](https://github.com/indiefleet/social0-cf).
+- **Redirect URI errors:** the URL in TikTok must match the one social0-cf shows.

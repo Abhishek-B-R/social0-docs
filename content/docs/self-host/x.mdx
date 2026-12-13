@@ -1,0 +1,63 @@
+---
+title: "X (Twitter)"
+description: Create your own X developer app and connect your account to social0-cf.
+---
+
+{/* VIDEO: Connecting X to social0-cf, YouTube embed goes here */}
+
+About 10 minutes. **X is not free.** X charges per API call, and you buy credits first. See the limits below.
+
+## Steps
+
+1. Go to [console.x.com](https://console.x.com) and sign in with your X account.
+2. Accept the Developer Agreement.
+3. Click **New App**. Enter a name and description.
+4. Open the app's **User authentication settings** and turn on **OAuth 2.0**.
+5. Set the app type to **Web App, Automated App or Bot**. This is a confidential client, so you get a Client Secret.
+6. Set permissions to **Read and write**, if the console shows that option.
+7. Paste the **Callback URI**. In social0-cf, open **Connections > X** and copy the exact URL. It looks like this:
+
+   ```text
+   https://<your-worker>.workers.dev/oauth/x/callback
+   ```
+
+   It must match exactly, including any trailing slash.
+8. Fill in the **Website URL** with your Worker URL if the form asks for one. Save.
+9. Copy the **Client ID** and **Client Secret**. X shows the secret once, so save it right away.
+10. In social0-cf, paste them into the **Client ID** and **Client Secret** fields for X and save.
+11. Add credits in the console. Without credits, posting fails.
+12. Click **Connect account** and approve on X.
+
+Scopes social0-cf asks for: `tweet.read`, `tweet.write`, `users.read`, `offline.access` and `media.write`.
+
+## Test-mode limits
+
+X has no separate test mode. The cost is the main limit.
+
+| Limit | Value | Source |
+| ----- | ----- | ------ |
+| Pricing model | Pay-per-use credits, bought up front. No contract or minimum spend | [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
+| Create a post | $0.015 per post | [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
+| Create a post with a link | $0.200 per post | [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
+| Minimum credit purchase | Not stated in the docs | [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
+| Spending limit | You can set one per billing cycle | [X pricing](https://docs.x.com/x-api/getting-started/pricing) |
+| Post rate limit | 100 per user per 15 minutes | [X rate limits](https://docs.x.com/x-api/fundamentals/rate-limits) |
+| Text length | 280 characters unless your account has X Premium | [Create post](https://docs.x.com/x-api/posts/create-post) |
+| Media | Up to 20 photos, or 1 GIF, or 1 video per post | [Create post](https://docs.x.com/x-api/posts/create-post) |
+| Image size | 5 MB | [Chunked media upload](https://docs.x.com/x-api/media/quickstart/media-upload-chunked) |
+| Video | 20 minutes and 512 MB by default | [Chunked media upload](https://docs.x.com/x-api/media/quickstart/media-upload-chunked) |
+| Access token life | 2 hours. `offline.access` gives a refresh token | [OAuth 2.0 code flow](https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code) |
+| Who can authorize | No owner-only rule is documented | [OAuth 2.0 code flow](https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code) |
+
+X's docs do not say whether a card is needed just to create an app. The pricing page says prices can change, so check it before you buy credits.
+
+X's docs now list a `media` scope that replaces `media.write`. The old scope still works for existing tokens.
+
+## Troubleshooting
+
+- **402 "credits-depleted":** your credit balance is zero. Top up or turn on auto-recharge at [console.x.com](https://console.x.com). [Error reference](https://docs.x.com/x-api/fundamentals/response-codes-and-errors).
+- **403 "missing-scopes":** the token lacks a scope. Disconnect, then connect again and approve everything. [Error reference](https://docs.x.com/x-api/fundamentals/response-codes-and-errors).
+- **403 "client-forbidden":** your app lacks access to that endpoint. Check the app is in the right account and has credits.
+- **401:** the Client ID or Secret is wrong, or you regenerated them. Paste the new ones.
+- **429:** you hit a rate limit. Wait and retry.
+- **Login page errors after you click Connect:** the callback URL in the X console does not match the one social0-cf shows. Copy it again, exactly.

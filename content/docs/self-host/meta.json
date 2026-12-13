@@ -1,21 +1,20 @@
 {
   "title": "Self-host",
-  "description": "Open-source Social0 v1 — Cloudflare Workers (~$5/mo) plus free Postgres and Redis",
+  "description": "Deploy your own free Social0 to Cloudflare (social0-cf)",
   "root": true,
   "pages": [
     "index",
-    "requirements",
-    "docker-compose",
-    "docker",
-    "development",
-    "contributing",
-    "configuration",
-    "docker-config",
-    "uploads-storage",
-    "object-storage",
-    "email",
-    "reverse-proxy",
-    "mcp-cli",
-    "troubleshooting"
+    "deploy",
+    "---Connect platforms---",
+    "bluesky",
+    "x",
+    "linkedin",
+    "threads",
+    "instagram",
+    "facebook",
+    "tiktok",
+    "---More---",
+    "agents",
+    "faq"
   ]
 }

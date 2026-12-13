@@ -1,0 +1,53 @@
+---
+title: "Instagram"
+description: Create your own Meta app with Instagram API with Instagram Login and connect your professional account to social0-cf.
+---
+
+{/* VIDEO: Connecting Instagram to social0-cf, YouTube embed goes here */}
+
+About 15 minutes. social0-cf uses **Instagram API with Instagram Login**. You do not need a Facebook Page.
+
+## Before you start
+
+- Your Instagram account must be a **professional account** (Business or Creator). Switch in the Instagram app under **Settings > Account type and tools**.
+- Your account must be **public** to be added as a tester.
+
+## Steps
+
+1. Go to [developers.facebook.com](https://developers.facebook.com) and click **My Apps > Create app**.
+2. Enter a name and email. Pick the **Other** use case, then the **Business** app type. Meta's dashboard wording changes, so pick the closest options.
+3. Add the **Instagram** product. Click **Set up**. This adds **API setup with Instagram login**.
+4. In **API setup with Instagram login**, click **Add an Instagram account** and log in to your Instagram account. You can also add yourself under **App roles > Roles**.
+5. Open **Set up Instagram business login**. Paste the redirect URL. In social0-cf, open **Connections > Instagram** and copy the exact URL:
+
+   ```text
+   https://<your-worker>.workers.dev/oauth/instagram/callback
+   ```
+6. Add the permissions `instagram_business_basic` and `instagram_business_content_publish`.
+7. Copy the **Instagram App ID** and **Instagram App Secret** from the same section. They are different from the main app ID at the top of the dashboard.
+8. Accept the tester invite. Meta's docs do not say where. If the invite does not appear, look in Instagram on the web under **Apps and websites > Tester invites**. This path comes from Meta community posts, not the official docs.
+9. In social0-cf, paste the **Instagram App ID** and **Instagram App Secret** and save.
+10. Click **Connect account** and approve.
+
+## Test-mode limits
+
+| Limit | Value | Source |
+| ----- | ----- | ------ |
+| Access level | Standard Access is the default. Meta says it is enough if the app only serves your own professional account | [Instagram platform overview](https://developers.facebook.com/docs/instagram-platform/overview) |
+| App Review | The setup guide says review is needed "before your app can access live data". This conflicts with the line above. We could not settle it from the docs | [Create an Instagram app](https://developers.facebook.com/docs/instagram-platform/create-an-instagram-app) |
+| Visibility of dev-mode posts | Not stated in the docs | n/a |
+| Token life | Long-lived token lasts 60 days. It can be refreshed once it is 24 hours old, if it has not expired | [Business Login](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login) |
+| Posts per day | 100 API-published posts in a rolling 24 hours. A carousel counts as 1 | [Content publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing) |
+| Images | JPEG only | [Content publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing) |
+| Media URL | Must be publicly reachable, because Instagram downloads it | [Content publishing](https://developers.facebook.com/docs/instagram-platform/content-publishing) |
+| Facebook Page | Not required | [Instagram Login](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login) |
+| Video size and length | Not stated on the publishing page | n/a |
+
+## Troubleshooting
+
+- **"Matching code was not found or was already used":** click **Connect account** again. [Docs](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/business-login).
+- **"Invalid redirect_uri":** the URL in your Meta app does not match the one social0-cf shows.
+- **"Invalid Scopes" or "Insufficient Developer Role":** your account is not added as a tester, or you have not accepted the invite.
+- **Your account does not appear in the picker:** it is not a professional account. Switch it in Instagram settings.
+- **Publishing fails with a permission error:** this may be the App Review question above. Open an issue on [GitHub](https://github.com/indiefleet/social0-cf) with the exact message.
+- **`ProcessingFailedError`:** Instagram rejected the request or token. Reconnect the account. [Docs](https://developers.facebook.com/docs/instagram-platform/content-publishing).
