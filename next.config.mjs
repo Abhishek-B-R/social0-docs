@@ -5,6 +5,19 @@ const config = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // Removed pages Google still requests (must stay above the wildcard rules)
+      { source: '/docs/integrations/api/accounts', destination: '/docs/api/guides/connect-accounts', permanent: true },
+      { source: '/docs/api/accounts', destination: '/docs/api/guides/connect-accounts', permanent: true },
+      { source: '/docs/integrations/api/posts', destination: '/docs/api/guides/publish', permanent: true },
+      { source: '/docs/api/posts', destination: '/docs/api/guides/publish', permanent: true },
+      { source: '/docs/integrations/api/jobs', destination: '/docs/api', permanent: true },
+      { source: '/docs/api/jobs', destination: '/docs/api', permanent: true },
+      { source: '/docs/api/reference/accounts', destination: '/docs/api/reference/list-accounts', permanent: true },
+      { source: '/docs/api/reference/webhooks', destination: '/docs/api/webhooks', permanent: true },
+      { source: '/docs/self-host/development', destination: '/docs/self-host/deploy', permanent: true },
+      { source: '/docs/self-host/requirements', destination: '/docs/self-host/deploy', permanent: true },
+      { source: '/docs/self-host/docker', destination: '/docs/self-host/deploy', permanent: true },
+      { source: '/docs/self-host/configuration', destination: '/docs/self-host/deploy', permanent: true },
       // CLI moved out of integrations
       {
         source: '/docs/integrations/cli',
