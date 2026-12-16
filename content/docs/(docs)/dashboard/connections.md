@@ -1,6 +1,6 @@
 ---
 title: "Connections"
-description: Connect and manage social accounts in Main or a team workspace.
+description: "Connect, reconnect and remove social accounts in your main workspace or a team workspace, and see which platforms need extra setup steps."
 ---
 
 ## Overview

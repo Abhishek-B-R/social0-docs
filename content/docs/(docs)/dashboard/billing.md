@@ -1,6 +1,6 @@
 ---
 title: "Billing (dashboard)"
-description: See your plan, usage, upgrade or cancel — and how Pro unlocks Teams.
+description: "See your Social0 plan and how many accounts you have connected against your limit, then upgrade, change plan or cancel from the Billing page."
 ---
 
 ## Overview

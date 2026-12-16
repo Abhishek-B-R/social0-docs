@@ -1,6 +1,6 @@
 ---
 title: "Dashboard"
-description: Your home base in Social0-where you create posts, manage connections, and see everything in one place.
+description: "Your home base in Social0: create posts, manage connected accounts, check what needs attention, and see scheduled and published posts in one place."
 ---
 
 ## Overview

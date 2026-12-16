@@ -1,6 +1,6 @@
 ---
 title: "Create by post type (Manual Posting)"
-description: Choose Text, Image, Video, Threads, or Collection and fill in the form.
+description: "Choose Text, Image, Video, Threads or Collection and fill in the form to build your post, then pick accounts and a time to publish or schedule it."
 ---
 
 ## Overview

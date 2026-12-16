@@ -1,6 +1,6 @@
 ---
 title: "Drafts"
-description: Posts you’ve saved but not yet published or scheduled.
+description: "Find posts you saved but have not published or scheduled yet, then open a draft to finish it, pick accounts, or send it out from the Posts page."
 ---
 
 ## Overview

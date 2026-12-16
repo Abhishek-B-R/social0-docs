@@ -1,6 +1,6 @@
 ---
 title: "Queue (in settings panel)"
-description: Where queue slots are set and how scheduled posts use them.
+description: "See where queue slots are set in Social0 and how scheduled posts pick the next free slot, so your posts go out at the same times each week."
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: "Feedback"
-description: How to send feedback or feature requests to the Social0 team.
+description: "Send feedback, bug reports or feature requests to the Social0 team from inside the dashboard, and learn what to include so we can act on it fast."
 ---
 
 ## Overview

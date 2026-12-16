@@ -1,6 +1,6 @@
 ---
 title: "Onboarding - Set your goal"
-description: Choose why you’re using Social0 so we can tailor your experience.
+description: "Choose why you are using Social0 so we can tailor the setup, and learn what each goal changes in the checklist and tips you see afterwards."
 ---
 
 ## Overview

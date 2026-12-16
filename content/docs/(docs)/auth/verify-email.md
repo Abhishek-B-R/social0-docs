@@ -1,6 +1,6 @@
 ---
 title: "Verify your email"
-description: Enter the 6-digit code we sent so you can finish signing up.
+description: "Enter the 6-digit code we emailed you to verify your address and finish signing up for Social0. Includes what to do if the code never arrives."
 ---
 
 ## Overview

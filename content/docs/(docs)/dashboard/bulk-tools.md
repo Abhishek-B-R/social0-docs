@@ -1,6 +1,6 @@
 ---
 title: "Bulk tools (dashboard)"
-description: Where to find bulk image and video upload in the Dashboard.
+description: "Find the bulk image and video upload tools in the Social0 dashboard, and learn which one to use to schedule many posts from a single upload."
 ---
 
 ## Overview

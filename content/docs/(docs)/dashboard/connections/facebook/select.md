@@ -1,6 +1,6 @@
 ---
 title: "Choose Facebook Page"
-description: After connecting Facebook, pick which Page(s) to use in Social0.
+description: "After connecting Facebook, pick which Page or Pages to use in Social0, and learn how to change the selection later without starting over."
 ---
 
 ## Overview

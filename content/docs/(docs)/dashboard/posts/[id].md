@@ -1,6 +1,6 @@
 ---
 title: "Post detail"
-description: View one post, see its status on each platform, and edit, retry, or delete it.
+description: "Open one post to see its full content, media and status on each platform, then edit, retry a failed platform, delete it, or post it again."
 ---
 
 ## Overview

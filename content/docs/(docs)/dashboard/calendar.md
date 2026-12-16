@@ -1,6 +1,6 @@
 ---
 title: "Calendar"
-description: View your scheduled and published posts on a calendar.
+description: "See your scheduled and published posts on a calendar in week, month or day view, and click a post to open its details, edit it, or cancel it."
 ---
 
 ## Overview

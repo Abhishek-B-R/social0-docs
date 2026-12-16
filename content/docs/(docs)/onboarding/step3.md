@@ -1,6 +1,6 @@
 ---
 title: "Onboarding - Connect accounts"
-description: Connect your first social accounts so you can start posting.
+description: "Connect your first social accounts to Social0 so you can start posting, and learn which platforms are quickest to link and what each one needs."
 ---
 
 ## Overview

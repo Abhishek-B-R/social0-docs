@@ -1,6 +1,6 @@
 ---
 title: "Analytics"
-description: See live views, likes, comments, and engagement for posts you published through Social0.
+description: "See live views, likes, comments and engagement for posts you published through Social0, by platform or per account, with a trend chart and top posts."
 ---
 
 ## Overview
@@ -26,7 +26,7 @@ Analytics is **not** live on all nine publish networks.
 3. Pick a date range: **7D**, **2W**, **4W**, **3M**, **1Y**, or a custom range from the calendar.
 4. Optionally tap an account chip to focus on one account. **All** includes every live account.
 
-You’ll see totals for **Views**, **Likes**, **Comments**, and **Engagement**, a trend chart, a breakdown (**By platform** when you’re on All, or **Engagement mix** when one account is selected), and **Top posts**. Click a top post to open its [post detail](/docs/dashboard/posts/id).
+You’ll see totals for **Views**, **Likes**, **Comments**, and **Engagement**, a trend chart, a breakdown (**By platform** when you’re on All, or **Engagement mix** when one account is selected), and **Top posts**. Click a top post to open its [post detail](/docs/dashboard/posts/%5Bid%5D).
 
 ## What you’ll see
 

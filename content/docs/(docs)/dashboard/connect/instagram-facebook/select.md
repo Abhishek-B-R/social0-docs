@@ -1,6 +1,6 @@
 ---
 title: "Instagram via Facebook Page"
-description: How connecting Instagram works when you sign in with Facebook.
+description: "How connecting Instagram works when you sign in with Facebook: which Page to choose, which permissions to accept, and what to do if it fails."
 ---
 
 ## Overview

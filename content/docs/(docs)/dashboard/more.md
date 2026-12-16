@@ -1,6 +1,6 @@
 ---
 title: "More (mobile menu)"
-description: "Settings and the rest of the dashboard on mobile-Manual setup, posts, tools, billing, and feedback."
+description: "Find settings and the rest of the Social0 dashboard on mobile: manual setup, posts, tools, billing and feedback, all from the More tab."
 ---
 
 ## Overview

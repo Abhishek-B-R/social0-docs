@@ -1,6 +1,6 @@
 ---
 title: "Reset password"
-description: Enter the code from your email and set a new password.
+description: "Enter the code from your email and choose a new password to get back into your Social0 account. Includes what to do if the code has expired."
 ---
 
 ## Overview

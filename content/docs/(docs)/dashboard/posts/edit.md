@@ -1,6 +1,6 @@
 ---
 title: "Edit a post"
-description: How to change a post’s content or schedule before it goes out.
+description: "Change the text, media, accounts or schedule of a post before it goes out, and learn what cannot be edited once a post has been published."
 ---
 
 ## Overview

@@ -1,6 +1,6 @@
 ---
 title: "Forgot password"
-description: Request a reset code by email so you can set a new password.
+description: "Request a password reset code by email so you can set a new Social0 password. Includes what to do if the email does not show up in your inbox."
 ---
 
 ## Overview
