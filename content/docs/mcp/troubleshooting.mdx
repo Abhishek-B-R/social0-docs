@@ -28,6 +28,9 @@ Use when you need MCP (no CLI). Hosted URL: `https://mcp.social0.app/mcp`.
 |---------|-------|-----|
 | No connected accounts | Platforms not linked | [Connect accounts](/docs/dashboard/connections) first |
 | Multiple accounts on one platform | Ambiguous name | Call `list_accounts`, then pass a UUID |
+| Team accounts missing | Tools act on personal accounts by default | Call `list_workspaces`, then pass `workspace_id` |
+| TikTok publish fails on privacy level | No TikTok settings sent | Pass `platform_options.tiktok.privacy_level` |
+| Pinterest publish fails on board | No board sent | Pass `platform_options.pinterest.board_id` |
 
 ## Publish status
 

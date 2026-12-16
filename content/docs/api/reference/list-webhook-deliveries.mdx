@@ -1,0 +1,47 @@
+---
+title: "List Webhook Deliveries"
+description: "GET /v1/webhooks/:id/deliveries lists recent delivery attempts for one webhook, with response codes and errors."
+icon: "GET"
+---
+
+## GET /v1/webhooks/:id/deliveries
+
+Delivery attempts for one endpoint, newest first. Social0 keeps the latest 50 per webhook.
+
+**Auth:** Bearer API key (required)
+
+### Query parameters
+
+| Param | Type | Default | Description |
+|-------|------|---------|-------------|
+| `limit` | int | 20 | Max 100 |
+| `before` | string | | `next_before` from the previous page |
+
+### Response 200
+
+```json
+{
+  "data": [
+    {
+      "id": "uuid",
+      "delivery_id": "uuid",
+      "event": "post.published",
+      "url": "https://your-server.com/webhooks/social0",
+      "status": "failed",
+      "response_status": 500,
+      "attempts": 3,
+      "duration_ms": 4300,
+      "error": "Endpoint returned HTTP 500.",
+      "created_at": "2026-07-11T14:00:00.000Z"
+    }
+  ],
+  "next_before": null
+}
+```
+
+### cURL
+
+```bash
+curl -X GET "https://api.social0.app/v1/webhooks/WEBHOOK_UUID/deliveries?limit=10" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```

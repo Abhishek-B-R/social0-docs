@@ -1,0 +1,37 @@
+---
+title: "Test Webhook"
+description: "POST /v1/webhooks/:id/test sends a signed webhook.test event to your endpoint now and returns what the endpoint answered."
+icon: "POST"
+---
+
+## POST /v1/webhooks/:id/test
+
+Send a signed `webhook.test` event now, whatever events the webhook subscribes to. Uses the same retries as real deliveries.
+
+**Auth:** Bearer API key (required)
+
+Counts against the [per-minute write budget](/docs/api/rate-limits).
+
+### Response 200
+
+```json
+{
+  "delivery_id": "uuid",
+  "event": "webhook.test",
+  "url": "https://your-server.com/webhooks/social0",
+  "status": "delivered",
+  "response_status": 200,
+  "attempts": 1,
+  "duration_ms": 240,
+  "error": null
+}
+```
+
+`status` is `delivered`, `failed` or `blocked`. The API answers `200` even when your endpoint failed, so check `status`.
+
+### cURL
+
+```bash
+curl -X POST "https://api.social0.app/v1/webhooks/WEBHOOK_UUID/test" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```

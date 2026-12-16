@@ -1,56 +1,38 @@
 ---
 title: "Settings"
-description: "Change your Social0 profile, timezone, date format, queue slots and other preferences, and find where billing and account deletion live."
+description: "Change your profile, notifications, password and email, time zone, posting schedule, team members and billing."
 ---
 
 ## Overview
 
-Settings is a single panel with four tabs at the top: **Profile**, **Preferences**, **Queue**, and **Connections**. Use them to control your profile and avatar, how dates and times are shown, your weekly posting queue, and the avatars used for each connected account. Everything you need to personalize Social0 is here.
+Settings is grouped into **Account**, your **Workspace**, and **Developers**. Changes save on their own.
 
-Settings is a **personal** page (`/dashboard/settings`). Opening it does not wipe team membership. In a collaborative team, only **Owner** and **Admin** manage queue slots — see [Teams & Workspaces](/docs/dashboard/teams).
+## Account
 
-## How to open Settings
+- **Profile**: picture, name and theme. Your email is managed under Security (Google sign-ins get it from Google).
+- **Notifications**: **Email me when a post fails** and **Automation emails**. Turning automation emails off also stops failure emails.
+- **Security**: change your password (at least 8 characters), change your email, sign out of all devices, or delete your account.
 
-1. In the Dashboard, open the sidebar (or **More** on mobile).
-2. Click **Settings**.
+### Change your email
 
-You’ll see four tabs: **Profile**, **Preferences**, **Queue**, and **Connections**. Click a tab to switch sections.
+1. Open **Security** and choose to change your email.
+2. Enter the new address.
+3. Enter the 6-digit code sent to it.
 
-The sidebar also has **Developer** at [Dashboard → Developer](/docs/dashboard/api-keys) (`/dashboard/api-keys`) for API keys and webhooks.
+You need to have signed in within the last 15 minutes. If you see **Sign in again to change your email**, sign out, sign back in, and retry.
 
-## What you can change
+### Sign out everywhere and delete
 
-**Profile**
+Signing out of all devices does not stop scheduled posts or your API keys. **Delete account** cancels your subscription, disconnects accounts, removes scheduled posts, deletes teams you own, and revokes keys and webhooks. It cannot be undone.
 
-- **Display name** - The name shown in Social0. Edit the field and click **Save**.
-- **Avatar** - Your profile picture. Use **Upload image** or paste an image URL and click **Save URL**.
-- **Email** - Shown for reference. If you signed up with Google, this comes from your sign-in and can’t be changed here. If you signed up with a custom email and password, you can edit your email address by clicking on change email button.
-- **Appearance** - Choose **Light**, **System**, or **Dark** so the app matches your preference.
-- **Security** - **Sign out all devices** logs you out everywhere. Use this if you think someone else has access to your account.
+## Workspace
 
-**Preferences**
+- **General & timezone**: time zone, date format and 24-hour time.
+- **Posting schedule**: your [queue times](/docs/features/queue).
+- **Members**: your [team](/docs/dashboard/teams).
+- **Billing**: your [plan](/docs/dashboard/billing).
+- **Workspaces**: see [Workspaces](/docs/dashboard/workspaces).
 
-- **Platform preferences** - **24-hour time format** (on/off) and **Date format** (e.g. DD/MM/YYYY). Click **Save** to apply.
-- **Timezone** - Schedules, post times, and the calendar use this. Pick your timezone from the dropdown or click **Use my location**, then **Save timezone**.
-- **Email preferences** - **Automation emails** (helpful reminders when you haven’t posted or connected accounts). Turn on or off and click **Save**.
+## Developers
 
-**Queue**
-
-- **Posting queue** - Weekly time slots in your timezone. When you use “Next queue slot” in the schedule panel, posts go to the next free slot. The grid shows **Time** and each day (Mon–Sun); tick the days for each time and use **+ Add posting time** to add more rows. Editing the queue does not change posts that are already scheduled. See [Queue](/docs/dashboard/queue).
-
-**Connections**
-
-- A list of your connected social accounts. For each one you can set a **custom avatar**: **Upload image** or paste an image URL and click **Save URL**. To add or remove accounts, use **Dashboard** → **Connections** (the main Connections page), not this tab.
-
-## Tips
-
-- Set your timezone first so scheduling and queue times are correct.
-- If you use the queue, set up your slots in the Queue tab before assigning posts to them.
-
-## Common questions
-
-**Q: I changed my timezone but my scheduled posts still show the old time.**  
-A: The time you already set is stored. If you want a post to go out at “9 AM in my new timezone,” edit that post and set the time again; it will use your current timezone.
-
-**Q: Where do I connect or disconnect accounts?**  
-A: Use **Dashboard** → **Connections** for that. The Connections section in Settings is a quick view; some accounts let you change the avatar shown there.
+[AI agents, API keys and webhooks](/docs/dashboard/api-keys).

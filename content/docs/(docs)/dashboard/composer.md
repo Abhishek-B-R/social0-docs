@@ -1,43 +1,41 @@
 ---
 title: "Composer"
-description: "The quick way to start a post in Social0: pick a type, add media, and we take you to the right next step to choose accounts and publish."
+description: "Write a post on one screen, choose your accounts, tailor it for each network, then publish now, add it to your queue, or schedule it."
 ---
 
 ## Overview
 
-The Composer is the main place to start a new post. You type or paste your text, add images or video if you want, and click **Continue**. Social0 figures out the right post type (text, image, video, thread, or collection) and sends you to the next screen to pick accounts and publish or schedule. No need to choose the type yourself unless you want to.
+Click **New post** to open the composer. One screen handles text, images, videos, threads and galleries; Social0 works out the type from what you add. It opens as a window over your page, and **Open full page** expands it.
 
-Composer uses the **active workspace**. In **Main**, you post with your personal connections. Inside a team (`/dashboard/teams/:teamId/composer`), you use that workspace’s connections; posts count toward the **team owner’s** plan. See [Teams & Workspaces](/docs/dashboard/teams).
+## How to write a post
 
-## How to use the Composer
+1. Under **Post to**, pick your accounts. Turn on **Remember selection** to keep them for next time.
+2. Write your caption. Add media by dragging, choosing or pasting files. You can reorder images and crop them for Instagram.
+3. For a thread, click **Make it a thread** and add more posts.
+4. To change the text for one network, choose **Edit caption for** that account. **Use main caption** undoes it.
+5. Set any network options that appear, such as TikTok settings, a YouTube title and visibility, an Instagram first comment or cover image, a Pinterest board, or who can reply on X.
+6. Check the **Preview** and the **Before you post** list, which tells you what to fix.
 
-1. Open the **Composer** (it’s usually the first screen you see in the Dashboard).
-2. Type or paste your post in the text box.
-3. Optionally add images or video: drag and drop files or click to upload. For a thread, turn on **Add another post as thread** and add more parts.
-4. Click **Continue**.
-5. On the next screen, select which connected accounts should receive the post.
-6. Click **Publish now** to post immediately, or **Schedule** to pick a date and time.
+## Publish, queue or schedule
 
-If something’s wrong (e.g. video aspect ratio), we’ll show a message so you can fix it before continuing.
+The main button says **Add to queue** with the next free time if you have a [posting schedule](/docs/features/queue), otherwise **Publish now**. The menu next to it has **Publish now**, **Schedule**, **Add to queue**, **Save draft** and **Delete draft**.
 
-## What the Composer does for you
+In **Schedule** you can pick a suggested time, type one such as "tomorrow 9am" or "in 2 hours", or choose a date, time and time zone. **Best time** appears once you have enough recent posts. Cmd or Ctrl + Enter submits.
 
-- **Picks the post type** - Text only → text post. One image or more (no video) → image post. One video → video post. Multiple videos or mixed media → collection. Thread mode → thread post.
-- **Prefills the next step** - Your text and media are carried over to the create/schedule screen so you don’t re-enter anything.
+## While it publishes
 
-## Tips
+A progress panel shows media uploading and then how many accounts are live. **Keep the tab open until the upload finishes.** For any account that fails, the panel offers **Retry**, **Reconnect**, **Upgrade** or **Edit**. If it says some networks have not confirmed yet, open the post for the final result.
 
-- Use the Composer when you want to move fast. Use **Manual Posting** when you want to choose “Text,” “Image,” “Video,” “Threads,” or “Collection” yourself.
-- You can reorder images or videos by dragging before you click Continue.
-- Need an agent to post? Use the [`social0` CLI](/docs/cli) whenever it has a shell. Use the [MCP Server](/docs/mcp) only if there is no shell.
+If your connection drops while saving, check [Posts](/docs/dashboard/posts) before sending again, so you do not post twice.
+
+## Extras
+
+- **Snippets**: save captions and hashtags and reuse them.
+- **Auto-plug** and **Auto-repost** (X only): see [Auto-repost and Auto-plug](/docs/features/auto-repost).
+- **Autosave**: your text is kept on your device, and saved as a draft once it has a caption and an account. If you leave, you can pick up the unsent post or start fresh. New media is only uploaded when you save the draft.
+- **Bulk upload**: many files at once, see [Bulk import](/docs/dashboard/bulk-tools).
 
 ## Common questions
 
-**Q: I added a video and it said “invalid aspect ratio.” What do I do?**  
-A: Use a common aspect ratio (e.g. 16:9, 9:16, 1:1). Resize or re-export your video in one of those and try again.
-
-**Q: Can I save from the Composer without publishing?**  
-A: When you click Continue you go to the next step; there you can schedule for later or save as a draft instead of publishing now.
-
-**Q: Why don’t I see the accounts I expect?**  
-A: Check the **Workspace switcher** — connections are per-workspace (Main vs team).
+**Q: I see a warning about my video.**
+A: A network may not accept that video's format or shape. Follow the note in **Before you post**.

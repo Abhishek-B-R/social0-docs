@@ -1,0 +1,41 @@
+---
+title: "Set Auto-Plug"
+description: "PUT /v1/posts/:id/auto-plug replies to your X post with a message once it reaches a set number of likes or reposts."
+icon: "PUT"
+---
+
+## PUT /v1/posts/:id/auto-plug
+
+Reply to the post's X publication with `message` once it reaches `threshold` likes or reposts. Calling again while it is still watching changes it.
+
+**Auth:** Bearer API key (required)
+
+Creator and Agency plans. The post must be `published` or `partial` with a published X account, and can be changed for 24 hours after publishing.
+
+### Request body
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `metric` | string | Yes | `likes` or `retweets` |
+| `threshold` | integer | Yes | 1 to 10,000,000 |
+| `message` | string | Yes | Reply text, up to 280 characters |
+| `account_id` | uuid | No | Which X account's publication to watch. Used when creating. |
+
+### Response
+
+**201** when created, **200** when changed.
+
+```json
+{ "post_id": "uuid", "auto_plug": "watching" }
+```
+
+**400** `validation_error` for plan, post state or the 24 hour window. **404** when the post is not found.
+
+### cURL
+
+```bash
+curl -X PUT "https://api.social0.app/v1/posts/POST_UUID/auto-plug" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"metric": "likes", "threshold": 50, "message": "More on our blog"}'
+```

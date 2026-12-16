@@ -20,13 +20,19 @@ All `/v1` errors use a single JSON shape:
 
 | HTTP | `code` | When |
 |------|--------|------|
-| 400 | `validation_error` | Bad JSON, missing fields, invalid UUIDs, schedule in past, etc. |
-| 401 | `invalid_api_key` | Missing, wrong, expired, or revoked key |
-| 403 | `forbidden` | Resource belongs to another user |
-| 404 | `not_found` | Post, job, media, account, or webhook not found |
-| 409 | `idempotency_conflict` | Duplicate `Idempotency-Key` while first request in flight |
-| 429 | `rate_limit_exceeded` | Hourly API quota exceeded |
-| 500 | `internal_error` | Server error (no stack trace in body) |
+| 400 | `validation_error` | Bad body, missing fields, invalid IDs, schedule in the past, post in the wrong state, free post limit reached |
+| 401 | `invalid_api_key` | Missing, wrong, expired or revoked key |
+| 403 | `forbidden` | Workspace role or connector scope does not allow it, or the job belongs to someone else |
+| 404 | `not_found` | Post, job, media, account, webhook or workspace not found |
+| 409 | `idempotency_conflict` | Same `Idempotency-Key` while the first request is still running |
+| 409 | `limit_exceeded` | Already at 20 webhook endpoints |
+| 422 | `idempotency_key_reused` | Same `Idempotency-Key` with a different body |
+| 429 | `rate_limit_exceeded` | A [rate limit](/docs/api/rate-limits) was hit |
+| 500 | `internal_error` | Server error |
+| 503 | `internal_error` | The publishing service could not be reached and nothing was published. Safe to retry |
+| 503 | `rate_limit_exceeded` | Rate limiting is temporarily unavailable. Retry later |
+
+Some errors include `error.details`, such as field issues on an invalid body or `required_scopes` on a scope error.
 
 ## Debugging
 
@@ -63,27 +69,38 @@ curl -i https://api.social0.app/v1/accounts \
 }
 ```
 
-**400 — validation error:**
+**400, validation error:**
 
 ```json
 {
   "error": {
     "code": "validation_error",
-    "message": "platforms: Invalid uuid"
+    "message": "Invalid request body.",
+    "details": {
+      "issues": { "formErrors": [], "fieldErrors": { "platforms": ["Invalid uuid"] } }
+    }
   }
 }
 ```
 
-**409 — idempotency conflict:**
+**409, idempotency conflict:**
 
 ```json
 {
   "error": {
     "code": "idempotency_conflict",
-    "message": "A request with this Idempotency-Key is already in progress."
+    "message": "Request with this idempotency key is in progress."
   }
 }
 ```
+
+## Publish failures and retries
+
+A publish request can succeed with **202** and still fail on a network. Read `errors` on the [job](/docs/api/reference/get-job), or `platforms[].error` on the [post](/docs/api/reference/get-post).
+
+- **Retry failed accounts:** call [`POST /v1/posts/:id/publish`](/docs/api/reference/publish-post) on a `failed` or `partial` post. Accounts that already published are not sent again.
+- **Interrupted:** if the error reads "Publishing was interrupted before the platform confirmed. The post may already be live: check the account before you retry.", the network did not answer in time. The API does not re-send these. Check the account, then retry from the dashboard if the post is not there.
+- **Rate limited by a network (429):** on some networks Social0 retries by itself after 30, 60 and 120 seconds before marking the delivery failed. The job stays open meanwhile.
 
 ## Related
 

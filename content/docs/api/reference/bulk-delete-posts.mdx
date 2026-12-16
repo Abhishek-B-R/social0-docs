@@ -1,0 +1,39 @@
+---
+title: "Bulk Delete Posts"
+description: "POST /v1/posts/bulk-delete deletes up to 100 draft or scheduled posts in one request and reports the ones it could not delete."
+icon: "POST"
+---
+
+## POST /v1/posts/bulk-delete
+
+Delete up to 100 draft or scheduled posts in one call.
+
+**Auth:** Bearer API key (required)
+
+### Request body
+
+```json
+{ "ids": ["post-uuid-1", "post-uuid-2"] }
+```
+
+### Response 200
+
+```json
+{
+  "deleted": ["post-uuid-1"],
+  "failed": [{ "id": "post-uuid-2", "error": "Only draft or scheduled posts can be deleted" }]
+}
+```
+
+A `200` does not mean every post was deleted. Read `failed`. Each deleted post fires `post.deleted`.
+
+**400** `validation_error` when `ids` is empty or has more than 100 entries.
+
+### cURL
+
+```bash
+curl -X POST "https://api.social0.app/v1/posts/bulk-delete" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"ids": ["POST_UUID"]}'
+```

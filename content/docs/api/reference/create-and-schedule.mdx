@@ -22,7 +22,11 @@ Create and schedule in one request.
 
 ### Response 201
 
-Returns the created post with `status: "scheduled"`.
+```json
+{ "post_id": "uuid", "scheduled_at": "2026-07-14T09:00:00.000Z", "status": "scheduled" }
+```
+
+Accepts [`Idempotency-Key`](/docs/api/idempotency). The body takes the [create draft](/docs/api/reference/create-draft) fields plus `scheduledAt` and `timezone`.
 
 ### cURL
 

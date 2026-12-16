@@ -1,0 +1,38 @@
+---
+title: "List Workspaces"
+description: "GET /v1/workspaces lists the team workspaces you belong to, with your role and permissions, so you can pass workspace_id on other calls."
+icon: "GET"
+---
+
+## GET /v1/workspaces
+
+Team workspaces you belong to. See [Workspaces](/docs/api/workspaces) for how to use `workspace_id`.
+
+**Auth:** Bearer API key (required)
+
+### Response 200
+
+```json
+{
+  "data": [
+    {
+      "id": "uuid",
+      "name": "Client A",
+      "team_id": "uuid",
+      "team_name": "My agency",
+      "role": "member",
+      "active": true,
+      "permissions": ["create_posts", "view_posts"]
+    }
+  ]
+}
+```
+
+`role` is `owner`, `admin`, `member`, `community` or `analyst`. `active` is `false` for a teammate while the owner's plan is inactive.
+
+### cURL
+
+```bash
+curl -X GET "https://api.social0.app/v1/workspaces" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```

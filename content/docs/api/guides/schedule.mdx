@@ -25,7 +25,7 @@ curl -X POST https://api.social0.app/v1/posts/schedule \
   }'
 ```
 
-Returns **201** with the scheduled post.
+Returns **201** with `post_id`, `scheduled_at` and `status: "scheduled"`.
 
 ## Schedule an existing draft
 
@@ -148,13 +148,13 @@ print(resp.json())
 
 1. Post status becomes `scheduled`
 2. At `scheduledAt`, the publish queue picks up the post
-3. You receive a `post.scheduled` webhook (if configured) immediately
+3. A `post.scheduled` webhook fires right away (if configured)
 4. When published, you receive `post.published` or `post.failed`
 
 Scheduling does **not** return a `tracking_id` — use webhooks or check post status via `GET /v1/posts/:id` after the scheduled time.
 
 ## Related
 
-- [Posts reference — scheduling](/docs/api/reference/list-posts#scheduling--timezones)
+- [Posts reference: scheduling](/docs/api/reference/create-and-schedule#scheduling--timezones)
 - [Webhooks](/docs/api/webhooks)
 - [Settings — timezone](/docs/dashboard/settings)

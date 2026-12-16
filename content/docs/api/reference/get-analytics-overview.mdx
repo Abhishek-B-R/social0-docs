@@ -6,9 +6,9 @@ icon: "GET"
 
 ## GET /v1/analytics/overview
 
-Live metrics for posts published through Social0 in the window. Fetched from each network at request time — **not stored**. API keys see the **personal / main** account pool only.
+Live metrics for posts published through Social0 in the window. Fetched from each network at request time and **not stored**. Personal pool by default; pass [`workspace_id`](/docs/api/workspaces) for a team workspace. Limited to 20 live reads per minute.
 
-**Live today:** X, Bluesky, YouTube, TikTok, Pinterest.
+**Live today:** X (`twitter_x`), Bluesky, YouTube, TikTok, Pinterest, Facebook, Threads. Instagram and LinkedIn are not live yet.
 
 **Auth:** Bearer API key (required)
 
@@ -52,6 +52,7 @@ Check these **separately** before quoting totals. Do not fold them into one cave
   "by_platform": [],
   "series": [],
   "top_posts": [],
+  "publications": [],
   "accounts_needing_reconnect": []
 }
 ```

@@ -152,7 +152,7 @@ The public REST API does **not** include:
 
 - OAuth2 authorization-code flow for third-party apps
 - OAuth2 client ID / client secret registration
-- Per-key OAuth-style scopes
+- Per-key scopes (OAuth tokens issued to the hosted MCP connector are scoped)
 
 Platform OAuth (connecting LinkedIn, Instagram, etc.) happens in the **dashboard** or via `POST /v1/accounts/connect` — that authorizes Social0 to post on your behalf, not your app to act as an OAuth provider.
 

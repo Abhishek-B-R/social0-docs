@@ -1,9 +1,9 @@
 ---
 title: "Commands"
-description: "Complete command reference for the Social0 CLI: auth, accounts, publish, schedule, posts, media, analytics, inbox and webhooks, with flags and examples."
+description: "Complete command reference for the Social0 CLI: auth, accounts, publish, schedule, posts, media, analytics, inbox, workspaces and webhooks."
 ---
 
-Global package: [`social0`](https://www.npmjs.com/package/social0) (v0.2.0). Thin client over `https://api.social0.app/v1`.
+Global package: [`social0`](https://www.npmjs.com/package/social0) (v0.3.1). Thin client over `https://api.social0.app/v1`.
 
 ## Global flags
 
@@ -16,6 +16,7 @@ Available on every command:
 | `--table` | Table output (default) |
 | `--verbose` | Verbose request logging (sensitive URLs redacted where needed) |
 | `--api-url <url>` | Override API base for this run |
+| `--workspace <id>` | Act in a [team workspace](#workspaces) for this run |
 
 ## Auth
 
@@ -55,9 +56,8 @@ social0 config set <key> <value>
 | Key | Purpose |
 |-----|---------|
 | `apiUrl` | API base URL |
-| `defaultWorkspace` | Default workspace |
-| `defaultTimezone` | Timezone for natural schedule times |
-| `defaultPlatform` | Default platform alias |
+| `defaultWorkspace` | Default workspace (set it with `social0 workspaces use`) |
+| `defaultTimezone` | Timezone for natural schedule times (default: your dashboard timezone) |
 | `outputFormat` | Default output (`table`, `json`, `yaml`) |
 
 Config file: `~/.social0/config.json`.
@@ -66,11 +66,13 @@ Config file: `~/.social0/config.json`.
 
 ```bash
 social0 accounts
-social0 accounts connect <platform>    # opens dashboard connect guidance
+social0 accounts connect <platform>    # prints a link to open in your browser
 social0 accounts disconnect <id>
 ```
 
-Pass platforms as names (`twitter`, `linkedin`, `instagram`, …) or numeric IDs from `social0 accounts`. Prefer IDs when multiple accounts share a platform.
+Pass platforms as names (`twitter`, `linkedin`, `instagram`, …) or numeric IDs from `social0 accounts`. When several accounts share a platform, use the ID. `disconnect` takes the numeric ID only.
+
+Connect X and Bluesky from [Connections](/docs/dashboard/connections) in the dashboard.
 
 ## Posts
 
@@ -84,10 +86,26 @@ social0 post list --status draft
 social0 post show <id>
 social0 post edit <id> -c "Updated"
 social0 post delete <id>
-social0 post init          # sample JSON template
+social0 post bulk-delete <id> <id>   # up to 100 drafts or scheduled posts
+social0 post duplicate <id>          # copy into a new draft
+social0 post again <id>              # publish a published post again as a new post
+social0 post events <id>             # publish timeline
+social0 post init                    # sample JSON template
 ```
 
-Default `post create` saves a **draft**. Add `--publish` to publish immediately, or `-s` / `--schedule` for a time.
+Default `post create` saves a **draft**. Add `--publish` to publish immediately, or `-s` / `--schedule` for a time. `delete` and `bulk-delete` ask first; `-y` skips the question.
+
+### Auto-plug and auto-repost (X)
+
+```bash
+social0 post auto-plug <id> --metric likes --threshold 50 --message "More here: …"
+social0 post auto-plug <id> --off
+
+social0 post auto-repost <id> --interval 24 --max 3
+social0 post auto-repost <id> --pause     # or --resume, --off
+```
+
+Both need a Creator or Agency plan. `--metric` is `likes` or `retweets`; `--account` picks the X account. `--interval` is 0.5 to 720 hours and `--max` is 1 to 10.
 
 ## Publish / schedule / media / status
 
@@ -99,7 +117,7 @@ social0 publish post.md
 echo "From stdin" | social0 publish -p twitter
 
 social0 schedule -c "Tomorrow launch" -p 1 2 -t "tomorrow 9am"
-social0 schedule post.md
+social0 schedule <draft-id> -t "tomorrow 9am"
 social0 schedule batch.json
 
 social0 upload ./hero.png ./clip.mp4
@@ -109,7 +127,11 @@ social0 status <tracking-id>
 social0 status <tracking-id> --watch
 ```
 
-`publish` / `schedule` targets can be content flags, a draft id, `latest`, a `.md` file (supports front matter), or stdin. Schedule also accepts a JSON batch file.
+`publish` takes content flags, a draft ID, `latest` (newest draft), a `.md` file, or stdin. It waits until publishing finishes and prints each platform's result.
+
+A `.md` file can set `platforms` and `schedule` in its front matter, so use `publish post.md` to schedule from a file.
+
+`schedule` takes content flags, a draft ID, or a JSON file (one object or a list, each with `content`, `platforms` and `schedule`). To schedule with media, use `publish --schedule` with `-m`.
 
 ## Drafts
 
@@ -125,7 +147,7 @@ Prefer the **full UUID** for draft publish/schedule/delete when short IDs fail.
 
 ## Analytics
 
-Live metrics for posts you published through Social0, read from each network at request time. Default window is the last 7 days. Same live platforms as the dashboard: **X, Bluesky, YouTube, TikTok, Pinterest** (Meta and LinkedIn are not live yet).
+Live metrics for posts you published through Social0, read from each network at request time. Default window is the last 7 days. Same live platforms as the dashboard: **X, Bluesky, YouTube, TikTok, Pinterest, Facebook, Threads** (Instagram and LinkedIn are not live yet).
 
 ```bash
 social0 analytics                       # totals, by platform, top posts (overview)
@@ -154,13 +176,13 @@ Totals cover the most recent publications in the window, not lifetime numbers.
 
 When the response is capped the CLI prints a `Showing the latest N publications` warning.
 
-API keys see the **personal / main** account pool only (same as other `/v1` routes).
+Analytics and inbox cover your personal accounts unless you pick a [workspace](#workspaces).
 
 ## Inbox
 
 Comments on posts published through Social0, plus DMs on networks that support them.
 
-**Comments live:** X, Bluesky, YouTube. **DMs live:** X and Bluesky. TikTok and Pinterest have **no comments inbox**. YouTube / Pinterest / Facebook / Threads have **no DMs**. TikTok DMs are not live. Hide is Instagram + Facebook Pages only — not useful on the live inbox set today.
+**Comments live:** X, Bluesky, YouTube, Facebook, Threads. **DMs live:** X and Bluesky. TikTok and Pinterest have **no comments inbox**. Instagram and LinkedIn comments are not live yet. Hide works on Facebook Pages (and Instagram once its comments are live).
 
 ```bash
 # Comments
@@ -173,7 +195,7 @@ social0 inbox --before <next_before>            # page older publications
 social0 inbox reply <comment-id> --publication <publication-id> --text "Thanks!"
 social0 inbox like <comment-id> --publication <publication-id>
 social0 inbox unlike <comment-id> --publication <publication-id>
-social0 inbox hide <comment-id> --publication <publication-id>   # Instagram, Facebook Pages
+social0 inbox hide <comment-id> --publication <publication-id>   # Facebook Pages
 
 # DMs
 social0 inbox dms
@@ -191,14 +213,41 @@ Inbox pages are per *publication*, so a page can come back empty while older pub
 
 When the API answers `429`, the CLI already retried with `Retry-After`; the final error prints how many seconds to wait. Live analytics and inbox reads share a per-minute budget with the dashboard.
 
+## Workspaces
+
+By default every command acts on your personal accounts. For a [team workspace](/docs/dashboard/workspaces):
+
+```bash
+social0 workspaces                     # list yours, with role and permissions
+social0 workspaces use <id>            # make it the default
+social0 workspaces use --personal      # back to personal
+social0 workspaces current
+social0 --workspace <id> accounts      # one command only
+```
+
+Your role in the workspace decides what you can do there.
+
+## Webhooks
+
+Get a signed request when a post is published, failed, scheduled or deleted. See [Webhooks](/docs/api/webhooks).
+
+```bash
+social0 webhooks
+social0 webhooks create --url https://example.com/hook --events post.published post.failed
+social0 webhooks show <id>
+social0 webhooks update <id> --disable     # or --enable, --url, --events
+social0 webhooks deliveries <id>
+social0 webhooks test <id>
+social0 webhooks delete <id>
+```
+
+`create` shows the signing secret once, so save it.
+
 ## Project / ops
 
 ```bash
 social0                 # interactive menu
 social0 examples
-social0 link -p twitter linkedin
-social0 link -f json    # writes .social0 in the current directory
-
 social0 watch           # monitor publish queue
 social0 logs            # stream publish events
 social0 export out.json
@@ -239,17 +288,10 @@ social0 config get apiUrl
 | `SOCIAL0_API_KEY` | API key for CI / headless | — |
 | `SOCIAL0_CREDENTIAL_PASSPHRASE` | Encrypt local fallback credentials | — |
 | `SOCIAL0_API_URL` | API base | `https://api.social0.app/v1` |
+| `SOCIAL0_WORKSPACE_ID` | Team workspace to act in | personal accounts |
 | `SOCIAL0_REQUEST_TIMEOUT_MS` | Request timeout | `30000` |
 | `SOCIAL0_MAX_RETRIES` | Retries on HTTP 429 | `3` |
 | `SOCIAL0_VERBOSE` | Verbose logs (`1` to enable) | `0` |
-
-## Coming soon
-
-These commands exist in the CLI but are not ready yet — don’t rely on them:
-
-- `social0 suggest`
-- `social0 improve`
-- `social0 hashtags`
 
 ## Related
 

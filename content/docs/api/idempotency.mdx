@@ -1,11 +1,11 @@
 ---
 title: "Idempotency"
-description: "Safely retry Social0 publish requests without creating duplicate posts by sending an Idempotency-Key header. Includes how long keys are kept."
+description: "Safely retry Social0 create and publish requests with an Idempotency-Key header. Covers supported routes, which answers are stored, and errors."
 ---
 
 ## Overview
 
-Use the `Idempotency-Key` header to safely retry publish requests without creating duplicate posts. If a network failure occurs after your request reaches the server, retry with the same key and get the original response back.
+Send an `Idempotency-Key` header to retry a create or publish request without creating a second post. If the connection drops after your request reached the server, retry with the same key and body and you get the original answer back.
 
 ## Header
 
@@ -13,20 +13,32 @@ Use the `Idempotency-Key` header to safely retry publish requests without creati
 Idempotency-Key: <unique string>
 ```
 
-A UUID is recommended (e.g. `550e8400-e29b-41d4-a716-446655440000`).
+A UUID works well.
 
 ## Supported routes
 
+- `POST /v1/posts`
 - `POST /v1/posts/publish`
+- `POST /v1/posts/schedule`
 - `POST /v1/posts/:id/publish`
+- `POST /v1/posts/:id/duplicate`
+- `POST /v1/posts/:id/post-again`
+
+Other routes ignore the header. A key applies to one route, one post ID and one workspace.
 
 ## Behavior
 
 | Scenario | Result |
 |----------|--------|
-| First request with a key | Executes normally; response cached in Redis for 24 hours |
-| Retry with same key | Returns the **same response** (status + body) |
-| Concurrent duplicate keys | Returns **409** `idempotency_conflict` |
+| First request with a key | Runs normally. A successful (2xx) answer is kept for 24 hours |
+| Retry with the same key and body | Same status, body and `Location` header |
+| Same key, different body | **422** `idempotency_key_reused` |
+| Same key while the first request is still running | **409** `idempotency_conflict` |
+| First request answered 4xx or 5xx | Nothing is stored. The retry runs again |
+
+Because errors are not stored, you can fix the cause (reconnect an account, fix the body, upgrade) and retry. You can keep the same key if the body is unchanged.
+
+A retried request still counts against your [rate limits](/docs/api/rate-limits), even when it returns the stored answer.
 
 ## Example
 
@@ -37,25 +49,22 @@ curl -X POST https://api.social0.app/v1/posts/publish \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: $KEY" \
   -d '{"content":"Hello from the API","platforms":["YOUR_ACCOUNT_UUID"]}'
-
-# Safe to retry with same Idempotency-Key if network fails
-curl -X POST https://api.social0.app/v1/posts/publish \
-  -H "Authorization: Bearer sk_live_YOUR_KEY" \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: $KEY" \
-  -d '{"content":"Hello from the API","platforms":["YOUR_ACCOUNT_UUID"]}'
 ```
 
-Both requests return the same `tracking_id` and `post_id`.
+Run the same command again and you get the same `tracking_id` and `post_id`.
 
 ## Best practices
 
-- Generate a new `Idempotency-Key` for each **intentionally different** publish
-- Reuse the same key only when **retrying** the same logical operation
-- Store the key client-side until you receive a successful response
-- Handle **409** by waiting briefly and retrying (another in-flight request holds the lock)
+- Use a new key for each new post
+- Reuse a key only when retrying the same request
+- On **409**, wait a few seconds and retry with the same key
+- Use the key on `publish` calls in particular
+
+## Retrying after a failed publish
+
+Idempotency covers the HTTP request. What happens on each network is reported by the [job](/docs/api/reference/get-job) and the [post](/docs/api/reference/get-post). See [retries](/docs/api/errors#publish-failures-and-retries).
 
 ## Related
 
-- [Errors — `idempotency_conflict`](/docs/api/errors)
+- [Errors](/docs/api/errors)
 - [Publish guide](/docs/api/guides/publish)

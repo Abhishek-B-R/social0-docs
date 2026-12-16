@@ -6,7 +6,7 @@ icon: "POST"
 
 ## POST /v1/posts/:id/publish
 
-Publish an existing post immediately.
+Publish a `draft` or `scheduled` post now, or retry the failed accounts of a `failed` or `partial` post. See [retries](/docs/api/errors#publish-failures-and-retries).
 
 **Auth:** Bearer API key (required)
 
@@ -26,8 +26,18 @@ Publish an existing post immediately.
 }
 ```
 
+- A `warning` field means some accounts could not be queued. They are marked failed on the post; the rest publish under this job
 - `status: "queued"` = job accepted; publish runs in the background
 - `stream_url` is a **relative path**. Full URL: `https://api.social0.app/v1/jobs/{tracking_id}/stream`
+
+### Errors
+
+| HTTP | Code | When |
+|------|------|------|
+| 400 | `validation_error` | Already publishing or published, free post limit reached, or nothing to publish |
+| 404 | `not_found` | Post not found |
+| 429 | `rate_limit_exceeded` | [Publish budget](/docs/api/rate-limits) used up |
+| 503 | `internal_error` | Publishing service unreachable. Nothing was published; retry |
 
 ### cURL
 

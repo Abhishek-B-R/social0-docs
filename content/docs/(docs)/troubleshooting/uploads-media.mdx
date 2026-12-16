@@ -18,6 +18,8 @@ API flow: [Upload media](/docs/api/guides/media) · CLI: [Commands — upload](/
 
 On presign/API, set `content_type` to the real MIME type of the file. Mismatch can cause confirm or publish to fail.
 
+The dashboard composer also refuses videos of 5 minutes or longer. Some networks take smaller files: TikTok 72 MB, Bluesky 50 MB, and LinkedIn and Pinterest about 40 MB. HEIC photos are not accepted.
+
 ## Upload fails or stalls
 
 | Symptom | Likely cause | Fix |

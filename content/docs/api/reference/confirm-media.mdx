@@ -39,7 +39,9 @@ Confirm the upload and get a media ID for use in posts.
 }
 ```
 
-Use `id` in `POST /v1/posts` → `media` array.
+Use `id` in the `media` array of `POST /v1/posts`. Confirming the same upload again returns the same `id`.
+
+**400** `validation_error` when the upload is missing, or its size or content does not match what you declared.
 
 ### cURL
 

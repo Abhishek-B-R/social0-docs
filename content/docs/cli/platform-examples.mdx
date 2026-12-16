@@ -9,12 +9,7 @@ Run `social0 accounts` first. Use platform **names** when you have one account p
 
 **Aliases:** `x` / `twitter` → `twitter_x`; `ig` → `instagram`; `fb` → `facebook`; `yt` → `youtube`; `li` → `linkedin`; `bsky` → `bluesky`; `pin` → `pinterest`.
 
-After every publish, poll until terminal:
-
-```bash
-social0 status <tracking-id>
-social0 status <tracking-id> --watch
-```
+`publish` waits until every platform finishes and prints each result. With `--json` the output includes a `tracking_id` you can pass to `social0 status`.
 
 ---
 
@@ -78,7 +73,6 @@ Reel (video):
 ```bash
 social0 upload ./reel.mp4
 social0 publish -c "60-second product walkthrough" -p instagram -m <media-uuid>
-social0 status <tracking-id> --watch
 ```
 
 Richer options (cover frame, trial reel) live in the dashboard or [Instagram provider settings](/docs/api/providers/instagram) via API `metadata` / `platform_options` — the CLI one-liner above is caption + media only.
@@ -106,7 +100,7 @@ social0 publish -c "Quick thread on agent workflows:
 More in our docs." -p threads
 ```
 
-Multi-part threads (like X) also work via `---` split or structured API metadata — see [Threads provider settings](/docs/api/providers/threads).
+The `---` split is X only. For multi-part Threads posts, use the dashboard or see [Threads provider settings](/docs/api/providers/threads).
 
 ---
 
@@ -122,12 +116,11 @@ social0 publish -c "Hello from the Social0 CLI — posting to Bluesky from the t
 
 YouTube requires **video** media. Title and description are richer in the dashboard or via API `platform_options` / `metadata` — see [YouTube provider settings](/docs/api/providers/youtube).
 
-Simple CLI path (caption becomes description; title may default from filename or content):
+Simple CLI path (the caption becomes the description, and the title is taken from the caption):
 
 ```bash
 social0 upload ./demo.mp4
 social0 publish -c "Full walkthrough of our new CLI media flow." -p youtube -m <media-uuid>
-social0 status <tracking-id> --watch
 ```
 
 For explicit title control, use the dashboard composer or REST/MCP `platform_options.youtube.title`.
@@ -136,17 +129,12 @@ For explicit title control, use the dashboard composer or REST/MCP `platform_opt
 
 ## TikTok (`tiktok`)
 
-TikTok often needs **privacy level** and other per-account settings. A bare `publish -c … -p tiktok` may fail if those defaults are not set on the account.
+TikTok needs a privacy level on every post, and the CLI has no flag for it. A direct `social0 publish -p tiktok` fails with "TikTok privacy level is required".
 
-**Recommended:** set privacy in [Dashboard → Connections](/docs/dashboard/connections) or pass `platform_options` / `metadata.tiktok` via the [REST API](/docs/api/providers/tiktok) or MCP.
+Use one of these instead:
 
-When defaults are configured, video publish:
-
-```bash
-social0 upload ./vertical.mp4
-social0 publish -c "Quick tip #social0" -p tiktok -m <media-uuid>
-social0 status <tracking-id> --watch
-```
+- Save a draft with its TikTok settings in the dashboard composer, then run `social0 drafts publish <id>`.
+- Send `platform_options.tiktok.privacy_level` with the [REST API](/docs/api/providers/tiktok) or MCP.
 
 TikTok may take several minutes to show the post on your profile after we accept the job.
 
@@ -154,48 +142,39 @@ TikTok may take several minutes to show the post on your profile after we accept
 
 ## Pinterest (`pinterest`)
 
-Pinterest needs a **board**. Pick a default board during connect, or set `boardId` via dashboard / [Pinterest provider settings](/docs/api/providers/pinterest).
+Every pin needs a **board**, and the CLI has no flag for it. A direct `social0 publish -p pinterest` fails with "Pinterest board not selected".
 
-Image pin:
+Use one of these instead:
 
-```bash
-social0 upload ./pin.jpg
-social0 publish -c "CLI media upload guide — save for later" -p pinterest -m <media-uuid>
-```
-
-Video pin:
-
-```bash
-social0 upload ./clip.mp4
-social0 publish -c "Product demo pin" -p pin -m <media-uuid>
-```
+- Save a draft with a board selected in the dashboard composer, then run `social0 drafts publish <id>`.
+- Send `platform_options.pinterest.board_id` with the [REST API](/docs/api/providers/pinterest) or MCP.
 
 ---
 
 ## Multi-platform
 
 ```bash
-social0 publish -c "Launch day 🚀" -p twitter linkedin instagram
-social0 status <tracking-id> --watch
+social0 upload ./launch.png
+social0 publish -c "Launch day 🚀" -p twitter linkedin instagram -m <media-uuid>
 ```
 
-On `partial`, some platforms succeeded and others failed — re-run `social0 status` and read per-platform lines.
+On `partial`, some platforms succeeded and others failed. Read the per-platform lines for the reason.
 
 ---
 
 ## Schedule (natural language)
 
-Times use your local wall-clock unless you set `defaultTimezone`:
+Clock times are read in your dashboard timezone unless you set `defaultTimezone`:
 
 ```bash
 social0 config set defaultTimezone America/New_York
 
 social0 schedule -c "Tomorrow's announcement" -p twitter linkedin -t "tomorrow 9am"
 social0 schedule -c "Weekend recap" -p instagram -t "next monday 10am"
-social0 schedule -c "Fixed time" -p 1 2 -t "2026-08-15 14:00"
+social0 schedule -c "Fixed time" -p 1 2 -t "2027-08-15 14:00"
 ```
 
-Works: `tomorrow 9am`, `today 8pm`, `next monday`, `in 2 hours`, `2026-08-01 14:00`.
+Works: `tomorrow 9am`, `today 8pm`, `next monday`, `in 2 hours`, `2027-08-01 14:00`.
 
 Draft → schedule:
 
@@ -210,9 +189,9 @@ social0 drafts schedule <full-uuid> -t "tomorrow 9am"
 
 | Platform | Extra fields | Where |
 |----------|--------------|-------|
-| TikTok | Privacy, duet/stitch, commercial flags | Dashboard, [TikTok settings](/docs/api/providers/tiktok), MCP `platform_options` |
+| TikTok (required) | Privacy, duet/stitch, commercial flags | Dashboard, [TikTok settings](/docs/api/providers/tiktok), MCP `platform_options` |
 | YouTube | Title, tags | Dashboard, [YouTube settings](/docs/api/providers/youtube), MCP `platform_options` |
-| Pinterest | Board ID | Connect flow, [Pinterest settings](/docs/api/providers/pinterest), MCP `platform_options` |
+| Pinterest (required) | Board ID | Dashboard composer, [Pinterest settings](/docs/api/providers/pinterest), MCP `platform_options` |
 | X thread + media per tweet | Structured parts | REST `metadata.twitterThread.parts` or dashboard thread mode |
 
 ## Related

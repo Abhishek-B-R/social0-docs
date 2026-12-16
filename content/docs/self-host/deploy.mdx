@@ -20,7 +20,7 @@ description: "Deploy social0-cf to your own Cloudflare account with the one-clic
    - A D1 database named `social0`
    - An R2 bucket named `social0-media`
 4. It asks for two secrets:
-   - `ADMIN_PASSWORD`: the password you will use to log in. Pick a long one.
+   - `ADMIN_PASSWORD`: the password you will use to log in. Use at least 12 characters.
    - `ENCRYPTION_KEY`: run `openssl rand -base64 32` in a terminal and paste the result.
 5. Click **Deploy**.
 
@@ -45,7 +45,7 @@ npm run setup
 
 ## Update to a new version
 
-Button users: pull the latest changes in your copy of the repo on GitHub. Cloudflare redeploys on push.
+Button users: open your copy of the repo on GitHub and click **Sync fork**. Cloudflare redeploys on push.
 
 Terminal users:
 

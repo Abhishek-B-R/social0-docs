@@ -61,7 +61,7 @@ curl -s -X POST https://api.social0.app/v1/posts/publish \
 }
 ```
 
-`status: "queued"` on the **202** response means the publish job was **accepted** and is running asynchronously — not that the post is live yet. Poll `GET /v1/jobs/:trackingId` (or use the stream URL) until `status` is `completed` or `failed`.
+`status: "queued"` on the **202** response means the publish job was **accepted** and is running asynchronously, not that the post is live yet. Poll `GET /v1/jobs/:trackingId` (or use the stream URL) until `status` is `completed`, `partial` or `failed`.
 
 ## Step 5 — Poll job status
 
@@ -70,7 +70,7 @@ curl -s https://api.social0.app/v1/jobs/TRACKING_ID \
   -H "Authorization: Bearer sk_live_YOUR_KEY" | jq
 ```
 
-When `status` is `completed`, your post is live (or `partial` if some platforms succeeded). When `status` is `failed`, check `platform_statuses` for per-platform errors.
+When `status` is `completed`, your post is live. `partial` means some accounts succeeded and some failed. For `partial` or `failed`, check `errors`.
 
 ## Next steps
 

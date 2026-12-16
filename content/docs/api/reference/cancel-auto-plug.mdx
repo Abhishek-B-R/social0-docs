@@ -1,0 +1,18 @@
+---
+title: "Cancel Auto-Plug"
+description: "DELETE /v1/posts/:id/auto-plug turns off an Auto-Plug that has not triggered yet on a post."
+icon: "DELETE"
+---
+
+## DELETE /v1/posts/:id/auto-plug
+
+Turn off an Auto-Plug that is still watching.
+
+**Auth:** Bearer API key (required)
+
+**204** on success. **404** `not_found` when there is no active Auto-Plug on the post.
+
+```bash
+curl -X DELETE "https://api.social0.app/v1/posts/POST_UUID/auto-plug" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```

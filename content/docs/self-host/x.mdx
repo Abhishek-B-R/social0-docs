@@ -26,9 +26,9 @@ About 10 minutes. **X is not free.** X charges per API call, and you buy credits
 9. Copy the **Client ID** and **Client Secret**. X shows the secret once, so save it right away.
 10. In social0-cf, paste them into the **Client ID** and **Client Secret** fields for X and save.
 11. Add credits in the console. Without credits, posting fails.
-12. Click **Connect account** and approve on X.
+12. Click **Connect X** and approve on X.
 
-Scopes social0-cf asks for: `tweet.read`, `tweet.write`, `users.read`, `offline.access` and `media.write`.
+Scopes social0-cf asks for: `tweet.read`, `tweet.write`, `users.read`, `offline.access` and `media`.
 
 ## Test-mode limits
 
@@ -50,8 +50,6 @@ X has no separate test mode. The cost is the main limit.
 | Who can authorize | No owner-only rule is documented | [OAuth 2.0 code flow](https://docs.x.com/resources/fundamentals/authentication/oauth-2-0/authorization-code) |
 
 X's docs do not say whether a card is needed just to create an app. The pricing page says prices can change, so check it before you buy credits.
-
-X's docs now list a `media` scope that replaces `media.write`. The old scope still works for existing tokens.
 
 ## Troubleshooting
 

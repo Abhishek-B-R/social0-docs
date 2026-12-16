@@ -22,21 +22,16 @@ Guide: [Connecting accounts](/docs/getting-started/connecting-accounts).
 
 ## Reconnect flow (works for most platforms)
 
-1. **Dashboard → Connections**
-2. **Disconnect** the broken account (note: you may need a free slot — see [Account limits](/docs/troubleshooting/channel-limits))
-3. **Connect** again and complete the platform sign-in
+1. Open **Accounts** in the sidebar
+2. Click **Reconnect** on the broken account
+3. Complete the platform sign-in
 4. Create a test post to one account before multi-platform jobs
 
 ## Platform-specific requirements
 
 ### Instagram
 
-Social0 supports two connect paths:
-
-- **Direct Instagram OAuth** — sign in with Instagram (Business/Creator accounts).
-- **Via Facebook Page** — pick a Facebook Page linked to your Instagram account, then select the Instagram account.
-
-If you use the **via Facebook Page** path and connect fails or the wrong account appears, the Instagram account may not be linked to the Page you chose. Fix the link on Meta first, then reconnect in Social0.
+You sign in with Instagram directly, using a Business or Creator account. Personal accounts can switch for free in the Instagram app. If the wrong account appears, sign out of Instagram in your browser, sign in to the right one, and connect again.
 
 - Setup: [Instagram](/docs/platforms/instagram) · [Facebook](/docs/platforms/facebook)
 
@@ -59,7 +54,9 @@ Self-host must serve the dashboard over HTTPS with a valid redirect URL configur
 
 Each platform has its own consent screen. See [Platforms](/docs/platforms) for limits and tips.
 
-**Pinterest:** You may need to pick a **board** during connect or when creating a pin. [Pinterest](/docs/platforms/pinterest)
+**Pinterest:** You pick a **board** when writing the pin, not while connecting. [Pinterest](/docs/platforms/pinterest)
+
+**LinkedIn:** Only personal profiles can be connected, not company pages.
 
 ## CLI and MCP
 
@@ -72,7 +69,7 @@ Never paste platform passwords into CLI/MCP chat unless the product explicitly a
 
 - Connect one platform at a time when debugging.
 - If you changed your password on the platform, reconnect in Social0.
-- Multiple accounts on the same network (e.g. two LinkedIn pages) each need a separate connect; use numeric account IDs in API/CLI when names are ambiguous.
+- Multiple accounts on the same network (e.g. two X accounts) each need a separate connect; use numeric account IDs in API/CLI when names are ambiguous.
 
 ## Related
 

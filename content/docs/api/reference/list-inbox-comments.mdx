@@ -8,9 +8,9 @@ icon: "GET"
 
 Comments on posts published through Social0, fetched live from each platform. Page older publications with `before=next_before`.
 
-**Live today:** X, Bluesky, YouTube. TikTok and Pinterest have **no comments inbox**. Instagram, Facebook, Threads, and LinkedIn are not live yet (`platform` naming a not-live network returns **400**).
+**Live today:** X, Bluesky, YouTube, Facebook, Threads. TikTok and Pinterest have **no comments inbox**. Instagram and LinkedIn are not live yet (`platform` naming a not-live network returns **400**).
 
-**Auth:** Bearer API key (required). Personal / main pool only.
+**Auth:** Bearer API key (required). Personal pool by default; pass [`workspace_id`](/docs/api/workspaces) for a team workspace. Limited to 20 live reads per minute.
 
 ### Query parameters
 

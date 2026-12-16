@@ -11,7 +11,7 @@ Supported post types:
 
 | Type | Media | Notes |
 |------|-------|-------|
-| Text | — | Single skeet (~3,000 chars) |
+| Text | none | Single post (300 chars) |
 | Image | 1+ images | With caption |
 | Video | 1 video | With caption |
 | Thread | Per-part text/media | Via `metadata.twitterThread.parts` |
@@ -28,7 +28,7 @@ Bluesky posts are mostly **caption + media only**. Thread metadata is optional.
 
 | Field | Location | Required | Type | Description |
 |-------|----------|----------|------|-------------|
-| `content` | body | Yes* | string | Post text (max ~3,000 chars) |
+| `content` | body | Yes* | string | Post text (max 300 chars) |
 | `platforms` | body | Yes | UUID[] | Bluesky account UUID |
 | `media` | body | No | UUID[] | Image or video media IDs |
 | `metadata.twitterThread.parts` | metadata | No | array | Multi-part thread |
@@ -66,7 +66,7 @@ Thread:
       "parts": [
         { "text": "1/3 — Bluesky threads use metadata.twitterThread.parts.", "mediaIds": [] },
         { "text": "2/3 — Each part replies to the previous.", "mediaIds": [] },
-        { "text": "3/3 — Up to ~3000 chars per part.", "mediaIds": [] }
+        { "text": "3/3: Up to 300 chars per part.", "mediaIds": [] }
       ]
     }
   }
@@ -89,7 +89,7 @@ Thread:
 ## Quirks
 
 - **App password at connect:** Generate an app password in the Bluesky app → connect in Social0 dashboard. Cannot pass credentials via `/v1/posts/publish`.
-- **3,000 char limit:** Much higher than Threads; suitable for long-form single posts.
+- **300 char limit:** Each thread part must fit in 300 characters. A longer part fails the publish.
 - **Threads:** Use `metadata.twitterThread.parts` — Bluesky publisher chains replies automatically.
 - **No legacy `---` split:** Use structured parts only.
 - **Rate limits:** Bluesky enforces posting limits; repeated failures may require waiting or reconnecting.

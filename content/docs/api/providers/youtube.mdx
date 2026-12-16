@@ -27,6 +27,9 @@ Connect YouTube (Google OAuth) in the dashboard before publishing. See [YouTube 
 | `metadata.youtube.title` | metadata | No | string | Video title (max ~100 chars; truncated server-side) |
 | `metadata.contentType` | metadata | No | string | Set `"video"` for clarity |
 | `platform_options.youtube.title` | platform_options | No | string | Compiled into `metadata.youtube.title` |
+| `platform_options.youtube.privacy` | platform_options | No | string | `public` (default), `unlisted` or `private` |
+| `platform_options.youtube.made_for_kids` | platform_options | No | boolean | Made for kids declaration |
+| `platform_options.youtube.tags` | platform_options | No | string[] | Video tags |
 
 \* Description can be empty but video media is mandatory.
 

@@ -35,4 +35,4 @@ A: Check your spam folder. If it’s not there, use “Resend code” on the ver
 A: Click **Forgot password** on the sign-in page. Enter your email; we’ll send a 6-digit code. Use that on the reset-password page to set a new password.
 
 **Q: Can I use both Google and email?**  
-A: Your account is either Google or email, not both. Use the same method each time you sign in.
+A: Use the method you signed up with. If you signed up with Google, you don’t need a password.

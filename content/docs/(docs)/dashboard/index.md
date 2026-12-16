@@ -1,64 +1,52 @@
 ---
-title: "Dashboard"
-description: "Your home base in Social0: create posts, manage connected accounts, check what needs attention, and see scheduled and published posts in one place."
+title: "Dashboard overview"
+description: "Find your way around the Social0 dashboard: Home, the sidebar, the phone tab bar, and keyboard shortcuts for the things you do most."
 ---
 
 ## Overview
 
-The Dashboard is where you spend most of your time in Social0. When you sign in, you land here. On **Free** you can connect up to **3** accounts and publish or schedule up to **10** lifetime posts (drafts do not count). Paid plans raise account limits and remove the free-post cap. From here you can open the Composer to create a post, go to Connections to add accounts, open Posts to see drafts and scheduled and published posts, change Settings, and open Billing. Everything is one or two clicks away.
+The **Dashboard** is where you work after you sign in. It opens on **Home**, which shows what is going out today and what needs you.
 
-You can also use Social0 programmatically via the [REST API](/docs/api/quickstart) or [MCP Server](/docs/mcp) for AI assistants-create API keys in **Developer** settings and publish from your backend or Claude/Cursor.
+## The sidebar (computer)
 
-## How to get to the Dashboard
+| Item | What it's for |
+| ---- | ------------- |
+| **New post** (pencil button) | [Write a post](/docs/dashboard/composer) from anywhere |
+| **Home** | Today's posts and anything that needs attention |
+| **Inbox** | [Comments and messages](/docs/dashboard/inbox) |
+| **Calendar** | [Your schedule](/docs/dashboard/calendar) |
+| **Posts** | [Drafts, scheduled and published posts](/docs/dashboard/posts) |
+| **Analytics** | [How your posts are doing](/docs/dashboard/analytics) |
+| **Automations** | [Auto-plug and Auto-repost](/docs/dashboard/automations) on X |
+| **Accounts** | Your [connected accounts](/docs/dashboard/connections), with problem accounts listed first |
+| **AI agents** | [AI agents, API keys and webhooks](/docs/dashboard/api-keys) |
+| **Settings** | [Profile, security, schedule and billing](/docs/dashboard/settings) |
 
-1. Go to [social0.app](https://social0.app) and sign in (Google or email).
-2. After sign-in you’re taken straight to the Dashboard (usually the Composer screen).
+The workspace switcher at the top changes which [workspace](/docs/dashboard/workspaces) you are working in. Inbox and Analytics carry a flask icon, which means early access.
 
-If you’re already signed in, click the Dashboard link in the header or go to [social0.app](https://social0.app).
+## The tab bar (phone)
 
-## What you’ll see
+**Home**, **Calendar**, **New post**, **Inbox** and **More**. If your team role has no inbox, you see **Posts** in place of Inbox. Everything else is under [More](/docs/dashboard/more).
 
-At the top of the sidebar you’ll see a **Create post** button-the quickest way to start a new post. Below that, the sidebar is grouped into sections:
+## Home
 
-**CREATE**
+- **Today**: what goes out today, with a link to the Calendar.
+- **Status strip**: counts of drafts, posts needing review, scheduled, publishing, and failed in the last 14 days.
+- **Needs attention**: failed posts and account problems, each with the fix (retry, reconnect, check the network, edit, or upgrade). Drafts made by an AI agent wait here for your review.
+- **Post something quick**: pick accounts, write, and add it to your queue, publish now, schedule, or save a draft.
+- **Recent activity** and **Best post this week**, which you can share to your other networks.
+- **Get set up**: a short checklist you can hide.
 
-- **Composer** - The main place to write a post and click Continue to pick platforms and publish or schedule.
-- **Manual setup** - Choose the post type yourself (text, image, video, thread, or collection) and fill in the form.
-- **Bulk tools** - Upload and schedule many images or videos at once (Creator and Agency plans).
+## Keyboard shortcuts
 
-**POSTS**
+| Keys | Action |
+| ---- | ------ |
+| Cmd or Ctrl + K | Open the command menu |
+| C | New post |
+| ? | Show all shortcuts |
+| G then H, I, C, P or A | Go to Home, Inbox, Calendar, Posts or Analytics |
 
-- **All** - List of all your posts (drafts, scheduled, published). Open any post to view, edit, or retry.
-- **Posted** - Posts that have already been sent to your connected accounts.
-- **Scheduled** - Posts set to go out at a specific time or in a queue slot.
-- **Drafts** - Posts you’ve saved but not yet published or scheduled.
-- **Calendar** - View your scheduled and published posts on a calendar.
-- **Analytics** - Live views, likes, comments, and engagement for posts you published through Social0. **X, Bluesky, YouTube, TikTok, and Pinterest** today; Meta and LinkedIn are on the way. See [Analytics](/docs/dashboard/analytics).
-- **Inbox** - Comments on those posts (X, Bluesky, YouTube today), plus DMs where the platform allows it (X and Bluesky today). See [Inbox](/docs/dashboard/inbox).
+## Common questions
 
-**WORKSPACE**
-
-- **Workspace switcher** - Switch between **Main (personal)** and team/solo workspaces.
-- **Connections** - Connected accounts for the **active** workspace (Main or team). Owner/Admin manage; Members can view in a team.
-- **Teams** - Collaborative teams (Agency, and legacy Pro/Max): invite, roles, settings. See [Teams & Workspaces](/docs/dashboard/teams).
-- **Workspaces** - Board to create solo/team workspaces and move connections. See [Workspaces board](/docs/dashboard/workspaces).
-
-**CONFIGURATION**
-
-- **Settings** - Profile, timezone, date format, queue slots, and other preferences (personal).
-- **Developer** - Create API keys and manage webhooks for programmatic access. See [Developer settings](/docs/dashboard/api-keys), the [REST API](/docs/api/quickstart), and [MCP Server](/docs/mcp) for AI assistants.
-- **Billing** - Your personal plan, usage, and upgrade or cancel (team access follows the owner’s Agency subscription).
-
-**SUPPORT**
-
-- **Feedback** - Send feedback or feature requests to the Social0 team.
-
-**RESOURCES**
-
-- **Latest updates** - See what’s new.
-- **Docs** - Link to this documentation.
-
-## Tips
-
-- Save the Dashboard page in your browser's bookmarks/favorites for quick access later.
-- Use the **Composer** for the fastest path from idea to publish; use **Manual setup** when you want to pick the post type yourself.
+**Q: Where did Create and Manual setup go?**
+A: There is now one composer. Click **New post** and Social0 works out the post type from what you add.

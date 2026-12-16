@@ -30,7 +30,7 @@ Any combination of:
 
 ### Response 200
 
-Returns the updated webhook object (without `secret`).
+Returns `id`, `url`, `events`, `active` and `updated_at`. **404** `not_found` when the webhook is not yours.
 
 ### cURL
 

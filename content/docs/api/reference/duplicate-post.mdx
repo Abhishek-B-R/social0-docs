@@ -1,0 +1,33 @@
+---
+title: "Duplicate Post"
+description: "POST /v1/posts/:id/duplicate copies the content, accounts, media and platform settings of a post into a new draft."
+icon: "POST"
+---
+
+## POST /v1/posts/:id/duplicate
+
+Copy a post's content, accounts, media and platform settings into a new draft. Nothing is published.
+
+**Auth:** Bearer API key (required)
+
+Accepts [`Idempotency-Key`](/docs/api/idempotency).
+
+### Response 201
+
+```json
+{ "id": "new-post-uuid" }
+```
+
+### Errors
+
+| HTTP | Code | When |
+|------|------|------|
+| 400 | `validation_error` | The copy fails draft validation, for example an account is no longer connected |
+| 404 | `not_found` | Post not found |
+
+### cURL
+
+```bash
+curl -X POST "https://api.social0.app/v1/posts/POST_UUID/duplicate" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```

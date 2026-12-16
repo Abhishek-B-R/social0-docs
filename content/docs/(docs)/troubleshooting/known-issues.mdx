@@ -11,12 +11,12 @@ This page tracks real product behavior that looks like a bug but has a known cau
 
 | Issue | Workaround |
 |-------|------------|
-| **Instagram connect fails or wrong account** | Try **direct Instagram OAuth** first. If you connected **via Facebook Page**, confirm the Instagram account is linked to that Page on Meta, then reconnect. [Instagram](/docs/platforms/instagram) |
+| **Instagram connect fails or wrong account** | Use a Business or Creator account, sign in to the right one in your browser, then connect again. [Instagram](/docs/platforms/instagram) |
 {/* ponytail: self-host hidden while repo private
 | **Meta OAuth errors on self-host** | Redirect URLs must use **HTTPS**. Configure public HTTPS for your dashboard origin |
 */}
 | **TikTok connected but slow to show posts** | TikTok often needs **several minutes** after we send the post before it appears on profile. Wait and refresh TikTok — [TikTok](/docs/platforms/tiktok) |
-| **CLI/MCP cannot finish OAuth** | By design. Connect in **Dashboard → Connections** first — [OAuth troubleshooting](/docs/troubleshooting/oauth-connect) |
+| **CLI/MCP cannot finish OAuth** | By design. Connect from **Accounts** in the dashboard first. See [OAuth troubleshooting](/docs/troubleshooting/oauth-connect) |
 
 ## Posting
 
@@ -43,7 +43,8 @@ This page tracks real product behavior that looks like a bug but has a known cau
 
 | Issue | Workaround |
 |-------|------------|
-| **HEIC / WebP / GIF rejected** | Convert to **JPEG** or **PNG** (images) or **MP4** (video) |
+| **HEIC photo rejected** | Convert it to **JPEG** or **PNG**. WebP and GIF are accepted |
+| **LinkedIn or Pinterest video fails to publish** | Keep the file at about 40 MB or less |
 | **Video upload OK, publish fails metadata** | Re-encode to H.264 MP4; check platform duration limits |
 {/* ponytail: self-host hidden while repo private
 | **Self-host media 5xx** | Confirm **R2** bucket binding and public access for presigned PUT |

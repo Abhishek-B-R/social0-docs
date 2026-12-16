@@ -1,0 +1,44 @@
+---
+title: "Post Again"
+description: "POST /v1/posts/:id/post-again publishes a published or partially published post again as a new post on the same accounts."
+icon: "POST"
+---
+
+## POST /v1/posts/:id/post-again
+
+Publish a `published` or `partial` post again as a **new** post, to the same accounts. Accounts disconnected since then are skipped.
+
+To retry only the failed accounts on a post, use [publish](/docs/api/reference/publish-post) instead.
+
+**Auth:** Bearer API key (required)
+
+Counts against the [publish budget](/docs/api/rate-limits) and, on the free plan, uses one free post. Accepts [`Idempotency-Key`](/docs/api/idempotency).
+
+### Response 202
+
+```json
+{
+  "post_id": "new-post-uuid",
+  "tracking_id": "uuid",
+  "stream_url": "/v1/jobs/{tracking_id}/stream"
+}
+```
+
+`tracking_id` and `stream_url` can be `null` with a `warning` when publishing is delayed. The new post then goes out on the next scheduled run. Do not call again.
+
+### Errors
+
+| HTTP | Code | When |
+|------|------|------|
+| 400 | `validation_error` | Post is not `published` or `partial`, is publishing right now, has no usable accounts, or the free post limit is reached |
+| 404 | `not_found` | Post not found |
+
+If a `400` says the publishing service could not be reached, check `GET /v1/posts` before retrying: the new copy may already exist.
+
+### cURL
+
+```bash
+curl -X POST "https://api.social0.app/v1/posts/POST_UUID/post-again" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY" \
+  -H "Idempotency-Key: $(uuidgen)"
+```

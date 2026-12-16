@@ -1,0 +1,38 @@
+---
+title: "Workspaces"
+description: "Act inside a team workspace from the Social0 API by adding workspace_id to a request, and see what each team role is allowed to do."
+---
+
+## Overview
+
+A call without `workspace_id` acts on your personal (main) accounts and posts. Add `?workspace_id=WORKSPACE_UUID` to act inside a team workspace instead. A key never picks up the workspace you have open in the dashboard.
+
+Get workspace IDs from [`GET /v1/workspaces`](/docs/api/reference/list-workspaces).
+
+```bash
+curl "https://api.social0.app/v1/posts?workspace_id=WORKSPACE_UUID" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```
+
+`workspace_id` works on posts, accounts, media, jobs, analytics and inbox routes. `/v1/me`, `/v1/workspaces` and webhooks are account-level and answer **400** if you send it.
+
+Webhooks belong to the workspace owner: events for workspace posts go to the owner's endpoints.
+
+## Role permissions
+
+| Role | What it can do through the API |
+|------|--------------------------------|
+| Owner, Admin | Everything below, plus connect and disconnect accounts |
+| Member | View accounts; view, create, edit, publish and delete posts; view analytics; view and reply to the inbox |
+| Community | View accounts and posts; view and reply to the inbox |
+| Analyst | View accounts, posts and analytics |
+
+## Errors
+
+| HTTP | `code` | When |
+|------|--------|------|
+| 400 | `validation_error` | `workspace_id` is not a UUID, or the endpoint is account-level |
+| 403 | `forbidden` | Your role can't do this (`details.required_permission` names what is needed), or you are a teammate and the owner's plan is inactive |
+| 404 | `not_found` | Workspace not found or you are not a member |
+
+The `/v1` API has no client approval endpoints.

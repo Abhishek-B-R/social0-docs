@@ -5,17 +5,17 @@ description: "Complete reference for the Social0 REST API: every endpoint for po
 
 ## Overview
 
-All endpoints are under `https://api.social0.app/v1` and require `Authorization: Bearer sk_live_…`.
+All endpoints are under `https://api.social0.app/v1` and require `Authorization: Bearer sk_live_…`. Most accept [`workspace_id`](/docs/api/workspaces).
 
 Use the sidebar to open each method. Groups:
 
-- **Me** — authenticated profile (`GET /v1/me`)
+- **Me**: authenticated profile (`GET /v1/me`) and [workspaces](/docs/api/reference/list-workspaces)
 - **Accounts** — list, connect, disconnect
-- **Posts** — drafts, publish, schedule, events
+- **Posts**: drafts, publish, schedule, events, post again, duplicate, bulk delete, Auto-Plug, Auto-Repost
 - **Jobs** — poll or stream publish progress
 - **Media** — presign, upload, confirm
 - **Analytics** — live metrics for posts published through Social0
 - **Inbox** — comments and DMs (same cores as the dashboard)
-- **Webhooks** — manage subscriptions
+- **Webhooks**: manage, test and inspect deliveries
 
 For interactive docs, see [OpenAPI & SDKs](/docs/api/openapi).

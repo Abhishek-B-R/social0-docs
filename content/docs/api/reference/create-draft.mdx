@@ -22,9 +22,13 @@ Create a **draft** post. Returns **201** with `{ "id": "post-uuid" }` only — n
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `content` | string | Yes | Post text |
-| `platforms` | UUID[] | Yes | Connected account IDs |
+| `content` | string | Yes | Post text. Can be empty when `media` is set |
+| `platforms` | UUID[] | Yes | Connected account IDs. `accounts` is accepted too |
 | `media` | UUID[] | No | Media IDs from upload flow |
+| `metadata` | object | No | See [Provider settings](/docs/api/providers) |
+| `platform_options` | object | No | Per-platform settings |
+
+Send [`Idempotency-Key`](/docs/api/idempotency) so a retry does not create a second draft.
 
 ### Response 201
 
@@ -33,6 +37,8 @@ Create a **draft** post. Returns **201** with `{ "id": "post-uuid" }` only — n
   "id": "550e8400-e29b-41d4-a716-446655440000"
 }
 ```
+
+**400** `validation_error` for unknown accounts or media, or media a chosen platform cannot take.
 
 ### cURL
 

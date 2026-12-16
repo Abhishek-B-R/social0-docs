@@ -26,9 +26,9 @@ Sends into an existing conversation. Social0 verifies the conversation belongs t
 | `account_id` | uuid | Yes | Connected account that owns the conversation |
 | `text` | string | Yes in practice | Message body |
 | `peer_id` | string | No | Only when the platform omits it |
-| `media_id` | uuid | No | X: image or video. Bluesky: text only. TikTok image-only is documented for a future DM path — DMs are not live on TikTok today. |
+| `media_id` | uuid | No | X: image or video. Bluesky: text only. |
 
-This delivers a **real message to a real person**.
+This delivers a **real message to a real person**. A success returns `{ "ok": true, "message_id": "..." }`. Limited to 30 writes per minute.
 
 ### cURL
 
