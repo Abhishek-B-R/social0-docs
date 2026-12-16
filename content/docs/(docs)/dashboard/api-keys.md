@@ -1,6 +1,6 @@
 ---
 title: "Developer settings — API keys & webhooks"
-description: Manage API keys and webhook endpoints in the Social0 dashboard.
+description: "Create and revoke API keys and set up webhook endpoints in the Social0 dashboard, so scripts, the CLI and your own apps can post for you."
 ---
 
 ## Overview

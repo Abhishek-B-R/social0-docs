@@ -1,6 +1,6 @@
 ---
 title: "Bulk video scheduling"
-description: "Upload many videos, set a bulk caption and schedule, then schedule them as separate posts to your connected accounts."
+description: "Upload many videos, set one bulk caption and schedule, then create them as separate scheduled posts to your connected accounts in a single pass."
 ---
 
 ## Overview

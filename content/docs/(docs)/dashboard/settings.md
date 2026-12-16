@@ -1,6 +1,6 @@
 ---
 title: "Settings"
-description: Change your profile, timezone, date format, queue slots, and other preferences.
+description: "Change your Social0 profile, timezone, date format, queue slots and other preferences, and find where billing and account deletion live."
 ---
 
 ## Overview

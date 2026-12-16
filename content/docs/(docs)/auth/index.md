@@ -1,6 +1,6 @@
 ---
 title: "Sign in and sign up"
-description: How to create an account or sign in to Social0 with Google or email.
+description: "How to create a Social0 account or sign in with Google or email, verify your address, and reset your password if you forget it."
 ---
 
 ## Overview

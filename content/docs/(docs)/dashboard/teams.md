@@ -1,6 +1,6 @@
 ---
 title: "Teams & Workspaces"
-description: Create teams, invite teammates, switch workspaces, and collaborate on posts with Pro.
+description: "Create teams, invite teammates, switch between workspaces and work on posts together in Social0, and see which plans include team features."
 ---
 
 ## Overview

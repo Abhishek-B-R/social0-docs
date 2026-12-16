@@ -1,6 +1,6 @@
 ---
 title: "Onboarding"
-description: "What happens when you first sign up: choose a plan, set a goal, connect accounts, and you're ready."
+description: "What happens when you first sign up for Social0: choose a plan, set a goal, connect accounts, and get ready to schedule your first post."
 ---
 
 ## Overview

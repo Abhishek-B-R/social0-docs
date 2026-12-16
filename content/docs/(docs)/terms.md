@@ -1,6 +1,6 @@
 ---
 title: "Terms and Conditions"
-description: The rules and agreement for using Social0.
+description: "The terms of service for using Social0: your account, acceptable use, plans and billing, content rights, and how either side can end the agreement."
 ---
 
 ## Overview

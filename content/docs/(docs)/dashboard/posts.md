@@ -1,6 +1,6 @@
 ---
 title: "Posts"
-description: See all your posts-drafts, scheduled, and published-in one list.
+description: "See all your Social0 posts in one list, split into drafts, scheduled and published, then open any post to edit, retry, delete or post it again."
 ---
 
 ## Overview
@@ -18,7 +18,7 @@ You’ll see a list (or grid) of post cards. Each shows a preview of the content
 
 ## What you can do
 
-- **Open a post** - Click a post to see the full content, media, and status per platform. From there you can edit, retry, or delete. Use **Show analytics** to load metrics for that post. See [Post detail](/docs/dashboard/posts/id).
+- **Open a post** - Click a post to see the full content, media, and status per platform. From there you can edit, retry, or delete. Use **Show analytics** to load metrics for that post. See [Post detail](/docs/dashboard/posts/%5Bid%5D).
 - **Filter** - Filter by platform (e.g. only Twitter) or by time (e.g. this week). Use the filter controls at the top.
 - **Sort** - Sort by newest or oldest using the sort option.
 - **Create a new post** - Use the “Create post” or “Composer” button to start a new one.

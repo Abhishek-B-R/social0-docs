@@ -1,6 +1,6 @@
 ---
 title: "Inbox"
-description: Reply to comments on posts you published through Social0, and to DMs where the platform allows it.
+description: "Reply to comments on posts you published through Social0, and to DMs where the platform allows it, all from one inbox in the dashboard."
 ---
 
 ## Overview

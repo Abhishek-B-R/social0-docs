@@ -1,6 +1,6 @@
 ---
 title: "Workspaces board"
-description: Create solo or team workspaces, switch into them, and move connections without reconnecting.
+description: "Create solo or team workspaces in Social0, switch between them, and move connected accounts from one workspace to another without reconnecting."
 ---
 
 ## Overview

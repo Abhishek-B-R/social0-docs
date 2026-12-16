@@ -1,6 +1,6 @@
 ---
 title: "Choose LinkedIn accounts"
-description: After connecting LinkedIn, choose which profile or pages to use in Social0.
+description: "After connecting LinkedIn, choose whether to post as your personal profile or one of your company pages in Social0, and change it later if needed."
 ---
 
 ## Overview

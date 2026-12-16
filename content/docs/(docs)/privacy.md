@@ -1,6 +1,6 @@
 ---
 title: "Privacy Policy"
-description: How Social0 collects, uses, and protects your information.
+description: "How Social0 collects, uses, stores and protects your information, which third parties see it, and how to ask us to export or delete your data."
 ---
 
 ## Overview

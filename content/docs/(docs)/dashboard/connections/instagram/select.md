@@ -1,6 +1,6 @@
 ---
 title: "Choose Instagram account (via Facebook Page)"
-description: After connecting, pick which Facebook Page (and its linked Instagram) to use.
+description: "After connecting, pick which Facebook Page and its linked Instagram account to use in Social0, and learn what to do if no account shows up."
 ---
 
 ## Overview

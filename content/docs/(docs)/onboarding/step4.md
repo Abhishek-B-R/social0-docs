@@ -1,6 +1,6 @@
 ---
 title: "Onboarding - You’re all set"
-description: The final onboarding step before you start using the Dashboard.
+description: "The final Social0 onboarding step: review what you set up, then head to the dashboard to create your first post and schedule it for later."
 ---
 
 ## Overview

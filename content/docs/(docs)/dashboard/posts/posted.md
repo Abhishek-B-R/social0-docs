@@ -1,6 +1,6 @@
 ---
 title: "Posted (published) posts"
-description: Posts that have been sent to your connected accounts.
+description: "See posts that have been sent to your connected accounts, check the status on each platform, and open live analytics for any published post."
 ---
 
 ## Overview

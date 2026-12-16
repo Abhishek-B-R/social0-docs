@@ -1,6 +1,6 @@
 ---
 title: "Composer"
-description: The quick way to create a post-type, add media, and we take you to the right next step.
+description: "The quick way to start a post in Social0: pick a type, add media, and we take you to the right next step to choose accounts and publish."
 ---
 
 ## Overview

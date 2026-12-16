@@ -1,6 +1,6 @@
 ---
 title: "Scheduled posts"
-description: Posts that are set to go out at a specific time or in a queue slot.
+description: "See posts that are set to go out at a specific time or in a queue slot, and learn how to reschedule, edit, publish now or cancel them."
 ---
 
 ## Overview
