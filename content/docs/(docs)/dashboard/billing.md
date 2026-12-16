@@ -5,11 +5,11 @@ description: "See your Social0 plan and how many accounts you have connected aga
 
 ## Overview
 
-The Billing page shows **your** plan (Free, Starter, Growth, or Pro) and how many accounts you’ve connected versus your plan limit. From here you upgrade, change plan, or cancel.
+The Billing page shows **your** plan (Free, Creator or Agency, or a legacy plan) and how many accounts you’ve connected versus your plan limit. From here you upgrade, change plan, or cancel.
 
 **Billing is always personal.** Even when you’re working inside a team URL (`/dashboard/teams/:teamId/...`), **Billing**, Settings, and API keys stay on your own account. Opening Billing does not wipe team membership — return to a team URL to keep collaborating.
 
-Team collaboration (invites, shared workspaces) depends on the **team owner’s Pro** subscription — not each member’s plan. Members do **not** need their own Pro to post on the owner’s team.
+Team collaboration (invites, shared workspaces) depends on the **team owner’s Agency** subscription (or a legacy Pro/Max plan) — not each member’s plan. Members do **not** need their own Agency plan to post on the owner’s team.
 
 ## How to open Billing
 
@@ -30,16 +30,18 @@ Creator is **$29/mo** ($290/yr) and Agency **$59/mo** ($590/yr). See [Plans](/do
 | Plan | Connect & post | Solo multi-workspace | Collaborative teams |
 |------|----------------|----------------------|---------------------|
 | Free | Yes (up to 3 accounts, 10 lifetime posts) | No | No |
-| Starter / Growth | Yes | Yes | No |
-| Pro | Yes (up to 50 accounts) | Yes | Yes (invite teammates) |
+| Creator | Yes (up to 15 accounts) | Yes | No |
+| Agency (and legacy Pro/Max) | Yes (59 included for Agency, then $1/mo per extra) | Yes | Yes (invite teammates) |
+
+Legacy Starter and Growth behave like Creator for workspaces and teams: solo workspaces yes, collaborative teams no.
 
 Details: [Plans](/docs/billing/plans) · [Teams & Workspaces](/docs/dashboard/teams).
 
 ## If you just upgraded
 
-The page may show the old plan for a few seconds. Refresh. If you’re a team owner renewing Pro, reopen Teams — collaboration unpauses after the plan updates. Contact support with your email and payment date if it doesn’t.
+The page may show the old plan for a few seconds. Refresh. If you’re a team owner renewing Agency, reopen Teams — collaboration unpauses after the plan updates. Contact support with your email and payment date if it doesn’t.
 
-## When Pro lapses (team owners)
+## When Agency lapses (team owners)
 
 - Teams UI shows collaboration **paused** + renew.
 - Teammates lose permission to act on the team until you renew.
@@ -56,5 +58,5 @@ The page may show the old plan for a few seconds. Refresh. If you’re a team ow
 **Q: I’m in a team — whose plan am I on?**  
 A: Posts and limits for that team use the **owner’s** plan. **Your** Billing page is still your personal subscription.
 
-**Q: Do invited members need Pro?**  
+**Q: Do invited members need Agency?**  
 A: **No** — not to collaborate on the owner’s team.

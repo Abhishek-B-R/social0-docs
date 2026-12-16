@@ -7,7 +7,7 @@ description: "Create solo or team workspaces in Social0, switch between them, an
 
 The **Workspaces** board (`/dashboard/workspaces`) is where you create and manage workspaces, open them, and **move** connected accounts between **Main** and workspaces without going through OAuth again.
 
-A **workspace** holds connections. A **team** holds members. Solo workspace containers do **not** appear on the Teams list and are not inviteable. Collaborative teams (Pro) appear on [Teams](/docs/dashboard/teams). Full concepts and permissions: [Teams & Workspaces](/docs/dashboard/teams).
+A **workspace** holds connections. A **team** holds members. Solo workspace containers do **not** appear on the Teams list and are not inviteable. Collaborative teams (Agency, or legacy Pro/Max) appear on [Teams](/docs/dashboard/teams). Full concepts and permissions: [Teams & Workspaces](/docs/dashboard/teams).
 
 {/* SCREENSHOT: Workspaces board — cards for Main-linked workspaces, Open, Move */}
 
@@ -25,7 +25,7 @@ Use the create dialog. You’ll pick one path:
 | Option | Who | Result |
 |--------|-----|--------|
 | Solo workspace | Any **paid** plan | Private multi-workspace container (not on Teams list, not inviteable) |
-| Shared with a team (new) | **Pro** | New collaborative team + default workspace |
+| Shared with a team (new) | **Agency** (or legacy Pro/Max) | New collaborative team + default workspace |
 | Add to existing team | Team **owner** | New workspace under that team |
 
 Names are truncated to **80** characters.
@@ -65,8 +65,8 @@ Only **Owner** / **Admin** can move connections. Members can view, not move.
 
 ## Tips
 
-- Use solo workspaces on Starter/Growth to separate brand accounts without inviting anyone.
-- Use Pro collaborative teams when others need to post with you.
+- Use solo workspaces on Creator to separate brand accounts without inviting anyone.
+- Use Agency collaborative teams when others need to post with you.
 - After moving, check Connections in the destination workspace before publishing.
 
 ## Common questions
@@ -77,8 +77,8 @@ A: Solo containers are not collaborative teams. Manage them here on the Workspac
 **Q: Why did ownership change when I moved an account?**  
 A: Moving into a team you admin assigns the connection to the **team owner**.
 
-**Q: Do I need Pro for every workspace?**  
-A: Solo multi-workspace works on any paid plan. Inviting people requires **Pro** collaborative teams.
+**Q: Do I need Agency for every workspace?**  
+A: Solo multi-workspace works on any paid plan. Inviting people requires **Agency** (or legacy Pro/Max) collaborative teams.
 
 ## Related
 

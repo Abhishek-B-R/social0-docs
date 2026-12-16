@@ -18,7 +18,7 @@ Return the authenticated user’s profile, plan tier, timezone, and the API key 
   "email": "jane@example.com",
   "name": "Jane",
   "image": "https://example.com/avatar.jpg",
-  "plan": "growth",
+  "plan": "creator",
   "timezone": "America/New_York",
   "created_at": "2026-01-01T00:00:00.000Z",
   "api_key": {
@@ -35,7 +35,7 @@ Return the authenticated user’s profile, plan tier, timezone, and the API key 
 | `email` | string | Account email |
 | `name` | string | Display name |
 | `image` | string \| null | Avatar URL |
-| `plan` | string | Subscription tier: `free`, `starter`, `growth`, or `pro` |
+| `plan` | string | Subscription tier: `free`, `creator`, or `agency` (legacy accounts can also return `starter`, `growth`, `pro`, or `max`) |
 | `timezone` | string | Dashboard timezone (used for naive schedule times) |
 | `created_at` | datetime \| null | When the account was created |
 | `api_key` | object \| null | The key used on this request (`id`, `name`, `prefix`) |

@@ -5,7 +5,7 @@ description: "Upload many videos, set one bulk caption and schedule, then create
 
 ## Overview
 
-**Bulk video scheduling** lets you upload many videos at once, pick which connected accounts they go to, add a caption (for all or per video), and set a schedule. Each video becomes its own post. The page has two main areas: on the left you choose accounts and manage your videos; on the right you set bulk caption and schedule, then confirm. Only video-capable platforms (e.g. YouTube, TikTok, Instagram, Facebook) appear when you pick accounts. This feature is in **Beta** and is available on **Growth** and **Pro** plans.
+**Bulk video scheduling** lets you upload many videos at once, pick which connected accounts they go to, add a caption (for all or per video), and set a schedule. Each video becomes its own post. The page has two main areas: on the left you choose accounts and manage your videos; on the right you set bulk caption and schedule, then confirm. Only video-capable platforms (e.g. YouTube, TikTok, Instagram, Facebook) appear when you pick accounts. This feature is in **Beta** and is available on **Creator** and **Agency** plans.
 
 ## How to use bulk video scheduling
 

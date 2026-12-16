@@ -16,7 +16,7 @@ The More page is split into two sections:
 **MANUAL POSTING**
 
 - **Manual setup** - Choose the post type yourself (text, image, video, thread, or collection) and fill in the form. Use this when you don’t want to start from the Composer.
-- **Bulk tools** - Upload and schedule many images or many videos at once. Available on Growth and Pro plans. See [Bulk tools](/docs/features/bulk-tools).
+- **Bulk tools** - Upload and schedule many images or many videos at once. Available on Creator and Agency plans. See [Bulk tools](/docs/features/bulk-tools).
 
 **POSTS & TOOLS**
 
@@ -27,7 +27,7 @@ The More page is split into two sections:
 - **Calendar** - View your scheduled and published posts on a calendar.
 - **Analytics** - Early access (flask icon). **X, Bluesky, YouTube, TikTok, and Pinterest** today; Meta and LinkedIn coming. See [Analytics](/docs/dashboard/analytics).
 - **Inbox** - Early access (flask icon, plus unread count). Comments: X, Bluesky, YouTube. DMs: X and Bluesky. See [Inbox](/docs/dashboard/inbox).
-- **Teams** - Collaborative teams (Pro): invite teammates and manage roles. See [Teams & Workspaces](/docs/dashboard/teams).
+- **Teams** - Collaborative teams (Agency, and legacy Pro/Max): invite teammates and manage roles. See [Teams & Workspaces](/docs/dashboard/teams).
 - **Workspaces** - Create solo or team workspaces and move connections. See [Workspaces board](/docs/dashboard/workspaces).
 - **Settings** - Profile, timezone, date format, queue slots, and other preferences.
 - **Billing** - Your personal plan, usage, and upgrade or cancel.
@@ -39,7 +39,7 @@ The More page is split into two sections:
 2. In the **bottom navbar**, tap the **More** icon (one of the five icons at the bottom).
 3. Tap any item on the More page to go to that section (e.g. Manual setup, All posts, Settings, Billing).
 
-If you tap something your plan doesn’t include (such as Bulk tools on Starter), you’ll see a message and a link to upgrade in Billing.
+If you tap something your plan doesn’t include (such as Bulk tools on Free), you’ll see a message and a link to upgrade in Billing.
 
 ## Tips
 

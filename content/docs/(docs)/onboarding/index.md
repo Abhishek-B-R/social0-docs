@@ -9,7 +9,7 @@ When you first sign up, Social0 walks you through a short onboarding flow: choos
 
 ## What you’ll do
 
-1. **Choose a plan** - Starter, Growth, or Pro. You can pay now or click “I’ll decide later” and upgrade from Billing when you’re ready.
+1. **Choose a plan** - Creator or Agency. You can pay now or click “I’ll decide later” and upgrade from Billing when you’re ready.
 2. **Set your goal** - Tell us whether you’re building a personal brand, running a business, managing clients, or just exploring. We use this to show relevant tips and options.
 3. **Connect accounts** - Connect one or more social accounts (Twitter, LinkedIn, etc.). **Free** allows up to **3**; you need at least one to publish. You can add more later from **Connections** (upgrade for a higher cap).
 4. **You’re all set** - We’ll show a short “You’re all set” (or similar) screen and send you to the Dashboard.

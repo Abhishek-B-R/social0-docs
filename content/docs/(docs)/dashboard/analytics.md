@@ -50,8 +50,8 @@ A: Analytics is live on **X, Bluesky, YouTube, TikTok, and Pinterest** right now
 **Q: When will Meta and LinkedIn work?**  
 A: As soon as those networks grant the access we've requested. Reconnecting or upgrading won't unlock them early.
 
-**Q: Do I need Growth or Pro?**  
-A: No. Analytics is available on Free, Starter, Growth, and Pro. Auto-plug and auto-repost stay Growth+ and X-only.
+**Q: Do I need Creator or Agency?**  
+A: No. Analytics is available on Free, Creator and Agency. Auto-plug and auto-repost need a paid plan (Creator or Agency) and stay X-only.
 
 **Q: Are these numbers for my whole profile?**  
 A: No. They cover posts you published through Social0 on the live accounts you selected.
