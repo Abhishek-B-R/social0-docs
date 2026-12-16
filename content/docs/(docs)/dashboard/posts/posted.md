@@ -24,7 +24,7 @@ You can’t change what’s already on the platforms; that content is live. “P
 
 ## Tips
 
-- Use “Post again” for your best posts so they get a second run. On Growth and Pro you can also use **Resurface** to automate that.
+- Use “Post again” for your best posts so they get a second run. On Creator and Agency you can also use **Resurface** to automate that.
 - If one platform failed (e.g. “Partial”), open the post and use **Retry** to send to the failed ones.
 
 ## Common questions

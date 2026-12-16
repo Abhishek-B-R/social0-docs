@@ -5,7 +5,7 @@ description: "Upload many images, set one bulk caption and schedule, then create
 
 ## Overview
 
-**Bulk image scheduling** lets you upload many images at once, pick which connected accounts they go to, add a caption (for all or per image), and set a schedule. Each image becomes its own post. The page has two main areas: on the left you choose accounts and manage your images; on the right you set bulk caption and schedule, then confirm. This feature is in **Beta** and is available on **Growth** and **Pro** plans.
+**Bulk image scheduling** lets you upload many images at once, pick which connected accounts they go to, add a caption (for all or per image), and set a schedule. Each image becomes its own post. The page has two main areas: on the left you choose accounts and manage your images; on the right you set bulk caption and schedule, then confirm. This feature is in **Beta** and is available on **Creator** and **Agency** plans.
 
 ## How to use bulk image scheduling
 

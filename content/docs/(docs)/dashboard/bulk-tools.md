@@ -5,7 +5,7 @@ description: "Find the bulk image and video upload tools in the Social0 dashboar
 
 ## Overview
 
-Bulk tools let you upload many images or many videos at once and schedule them (e.g. one per day or per queue slot). They’re available on **Growth** and **Pro** plans. You’ll find them under **Dashboard** → **Create** → **Bulk tools** (or More on mobile).
+Bulk tools let you upload many images or many videos at once and schedule them (e.g. one per day or per queue slot). They’re available on **Creator** and **Agency** plans. You’ll find them under **Dashboard** → **Create** → **Bulk tools** (or More on mobile).
 
 ## How to open bulk tools
 
@@ -13,7 +13,7 @@ Bulk tools let you upload many images or many videos at once and schedule them (
 2. Under the **Create** section, you'll see **Bulk tools** as a visible option-just click it.
 3. Then pick either **Bulk Image Upload** or **Bulk Video Upload** from the options provided.
 
-If you don’t see them, your plan may not include bulk tools. Go to **Billing** to upgrade to Growth or Pro.
+If you don’t see them, your plan may not include bulk tools. Go to **Billing** to upgrade to Creator or Agency.
 
 ## What each tool does
 
@@ -41,7 +41,7 @@ If you don’t see them, your plan may not include bulk tools. Go to **Billing**
 ## Common questions
 
 **Q: I only see “Upgrade” when I click Bulk tools.**  
-A: Bulk tools are on Growth and Pro. Upgrade in **Billing** and the option will work.
+A: Bulk tools are on Creator and Agency. Upgrade in **Billing** and the option will work.
 
 **Q: Can I use different captions for each image?**  
 A: Yes, you can use different captions for each image or video-just add them in the per-file caption fields during upload.

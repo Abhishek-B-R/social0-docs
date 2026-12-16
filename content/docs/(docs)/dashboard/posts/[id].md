@@ -17,7 +17,7 @@ Two columns.
 2. **Media** (if the post has images or video)
 3. Under Media:
    - If **X is not** on the post: a full-width **Post analytics** card (published or partial posts).
-   - If **X is** on the post: that row splits — **Post analytics** | **Auto-Plug & Auto-Repost** (Growth and Pro; X-only). A scheduled X post can show Auto-Plug / Auto-Repost without the analytics card.
+   - If **X is** on the post: that row splits — **Post analytics** | **Auto-Plug & Auto-Repost** (Creator and Agency; X-only). A scheduled X post can show Auto-Plug / Auto-Repost without the analytics card.
 
 **Post analytics** starts collapsed. Click **Show analytics** to load numbers. They do not load when the page opens. After that you can **Hide analytics** or **Refresh**.
 
@@ -53,7 +53,7 @@ Each connected account you chose for the post will show a status: Posted, Failed
 - If you see “Payment required,” upgrade your plan in **Billing** and then retry.
 - For TikTok, the post may take a few minutes to show on your profile; that’s normal.
 - Analytics on this page wait for **Show analytics**. The dashboard [Analytics](/docs/dashboard/analytics) page is the overview across posts.
-- Auto-Plug and Auto-Repost stay **X-only** and **Growth / Pro**. See [Auto-repost](/docs/features/auto-repost).
+- Auto-Plug and Auto-Repost stay **X-only** and **Creator / Agency**. See [Auto-repost](/docs/features/auto-repost).
 
 ## Common questions
 

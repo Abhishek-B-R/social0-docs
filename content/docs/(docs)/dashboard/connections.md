@@ -7,7 +7,7 @@ description: "Connect, reconnect and remove social accounts in your main workspa
 
 The **Connected Accounts** page (Connections) is where you link social accounts so you can publish from one place. You can connect multiple accounts per platform.
 
-How many accounts you can connect depends on your plan (see [Plans](/docs/billing/plans)): **Free** up to **3**, **Starter** **5**, **Growth** **15**, **Pro** up to **50**.
+How many accounts you can connect depends on your plan (see [Plans](/docs/billing/plans)): **Free** up to **3**, **Creator** **15**, **Agency** **59** included (then $1/month per extra account). Legacy plans keep their old caps (Starter 5, Growth 15, Pro 50).
 
 ### Main vs workspace
 
@@ -31,7 +31,7 @@ After OAuth you’ll return to the same Connections URL you started from (includ
 
 ## What you’ll see
 
-- **Account limit banner** — If you’ve hit your plan’s limit, an orange banner offers **Upgrade** to Billing. Upgrade CTAs only appear if **you** can access Billing (your personal plan). Teammates on someone else’s Pro team typically won’t see an Upgrade button here.
+- **Account limit banner** — If you’ve hit your plan’s limit, an orange banner offers **Upgrade** to Billing. Upgrade CTAs only appear if **you** can access Billing (your personal plan). Teammates on someone else’s Agency team typically won’t see an Upgrade button here.
 - **Platform sections** — LinkedIn, Facebook, Bluesky, YouTube, Pinterest, Instagram, TikTok, X (Twitter), Threads — each with **Connect** (when allowed) and connected account pills.
 - **Connected account pills** — Profile picture or initial, username, **refresh** to renew, **X** to disconnect (Owner/Admin).
 - **Token expired / Reconnect** — Renew without removing the account.
@@ -75,7 +75,7 @@ Facebook / LinkedIn / Instagram-via-Facebook multi-select flows stay **workspace
 A: You’re on Free, you hit your plan’s account limit, or you’re a **Member** in a team workspace (view-only for connections).
 
 **Q: Why don’t I see Upgrade?**  
-A: Billing CTAs only show if you can open **your** Billing page. Team collaboration uses the **owner’s** Pro.
+A: Billing CTAs only show if you can open **your** Billing page. Team collaboration uses the **owner’s** Agency plan.
 
 **Q: Can the same account live in Main and a team workspace?**  
 A: Yes — connections are per-workspace. Moving into a workspace that already has that account shows an error.

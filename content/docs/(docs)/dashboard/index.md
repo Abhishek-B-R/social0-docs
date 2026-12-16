@@ -24,7 +24,7 @@ At the top of the sidebar you’ll see a **Create post** button-the quickest way
 
 - **Composer** - The main place to write a post and click Continue to pick platforms and publish or schedule.
 - **Manual setup** - Choose the post type yourself (text, image, video, thread, or collection) and fill in the form.
-- **Bulk tools** - Upload and schedule many images or videos at once (Growth and Pro plans).
+- **Bulk tools** - Upload and schedule many images or videos at once (Creator and Agency plans).
 
 **POSTS**
 
@@ -40,14 +40,14 @@ At the top of the sidebar you’ll see a **Create post** button-the quickest way
 
 - **Workspace switcher** - Switch between **Main (personal)** and team/solo workspaces.
 - **Connections** - Connected accounts for the **active** workspace (Main or team). Owner/Admin manage; Members can view in a team.
-- **Teams** - Collaborative teams (Pro): invite, roles, settings. See [Teams & Workspaces](/docs/dashboard/teams).
+- **Teams** - Collaborative teams (Agency, and legacy Pro/Max): invite, roles, settings. See [Teams & Workspaces](/docs/dashboard/teams).
 - **Workspaces** - Board to create solo/team workspaces and move connections. See [Workspaces board](/docs/dashboard/workspaces).
 
 **CONFIGURATION**
 
 - **Settings** - Profile, timezone, date format, queue slots, and other preferences (personal).
 - **Developer** - Create API keys and manage webhooks for programmatic access. See [Developer settings](/docs/dashboard/api-keys), the [REST API](/docs/api/quickstart), and [MCP Server](/docs/mcp) for AI assistants.
-- **Billing** - Your personal plan, usage, and upgrade or cancel (team Pro is the owner’s subscription).
+- **Billing** - Your personal plan, usage, and upgrade or cancel (team access follows the owner’s Agency subscription).
 
 **SUPPORT**
 

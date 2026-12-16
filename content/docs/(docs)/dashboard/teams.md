@@ -20,7 +20,7 @@ Team membership grants access to **all** workspaces in that team (invites are pe
 ### Hierarchy
 
 1. **Main (personal)** — Always exists. Connections with no workspace. Solo user’s home. `activeWorkspaceId` is empty.
-2. **Team** — Container for members and invites. Collaboration depends on the **team owner’s Pro** plan.
+2. **Team** — Container for members and invites. Collaboration depends on the **team owner’s Agency** plan (or a legacy Pro/Max plan).
 3. **Workspace** — Child of a team. Connections live here. Publish scope follows the active workspace.
 
 ### Two kinds of teams
@@ -30,14 +30,14 @@ Team membership grants access to **all** workspaces in that team (invites are pe
 | Listed on [Teams](https://social0.app/dashboard/teams) | Yes | No |
 | Invite teammates | Yes | No |
 | Counts toward max 5 owned teams | Yes | No |
-| Who can create | **Pro** only | Any **paid** plan (Starter, Growth, or Pro) |
+| Who can create | **Agency** (or legacy Pro/Max) | Any **paid** plan (Creator or Agency, or a legacy plan) |
 | Delete only workspace | Delete the **team** instead | Deletes the container; connections move to **Main** |
 
 ### Caps
 
-- Max **5** owned collaborative teams per Pro owner
+- Max **5** owned collaborative teams per Agency owner
 - Max **15** teammates per team (excluding the owner), counting **active members + pending invites**
-- Pro connected-account cap: **50** across your account
+- Agency connected-account cap: **59** included, then $1/month per extra account (legacy Pro: 50)
 - Names truncated to **80** characters
 
 ### Plan gates
@@ -45,10 +45,10 @@ Team membership grants access to **all** workspaces in that team (invites are pe
 | Plan | Multi-workspace (solo) | Collaborative teams |
 |------|------------------------|---------------------|
 | Free | No | No |
-| Starter / Growth | Yes | No |
-| Pro | Yes | Yes |
+| Creator (and legacy Starter/Growth) | Yes | No |
+| Agency (and legacy Pro/Max) | Yes | Yes |
 
-New customers get collaborative teams on **Agency** ($59/mo); grandfathered Pro plans keep them. Prices: [Plans](/docs/billing/plans). Confirm on [Billing](https://social0.app/dashboard/billing).
+Collaborative teams are on **Agency** ($59/mo); legacy Pro and Max plans keep them. Prices: [Plans](/docs/billing/plans). Confirm on [Billing](https://social0.app/dashboard/billing).
 
 ## Roles & permissions
 
@@ -65,18 +65,18 @@ Roles: **Owner**, **Admin**, **Member**.
 | Access Billing | Own billing | Own billing | Own billing | Billing is always **personal** |
 | Leave team | — | ✓ | ✓ | Owner cannot leave |
 
-### When the owner’s Pro lapses
+### When the owner’s Agency plan lapses
 
 - Teammates lose collaboration permissions (actions fail with a renew message).
-- Owner keeps their own workspace access; Teams UI shows **paused** + **Renew Pro**.
+- Owner keeps their own workspace access; Teams UI shows **paused** + **Renew plan**.
 - New invites and invite accepts are blocked; owner can’t add workspaces.
-- Members do **not** need their own Pro to collaborate on an owner’s team — only the **owner** needs Pro.
+- Members do **not** need their own Agency plan to collaborate on an owner’s team — only the **owner** needs Agency (or legacy Pro/Max).
 
 ---
 
 ## Owner path: create a collaborative team
 
-1. Upgrade to **Pro** if needed → [Billing](https://social0.app/dashboard/billing).
+1. Upgrade to **Agency** if needed → [Billing](https://social0.app/dashboard/billing).
 2. Open [Teams](https://social0.app/dashboard/teams) → **Create team**,  
    or open [Workspaces](https://social0.app/dashboard/workspaces) → create → choose **Shared with a team**.
 3. Social0 creates the team plus a **default workspace**.
@@ -100,7 +100,7 @@ Checklist after create:
 
 {/* SCREENSHOT: Invite Accept / Decline banner on the dashboard */}
 
-Teammates do **not** need Pro to join and post on the owner’s team.
+Teammates do **not** need Agency to join and post on the owner’s team.
 
 ## Switch context (Main vs team)
 
@@ -146,7 +146,7 @@ In plain language:
 
 - Posts, media, queues, and plan limits use the **team owner’s** account and plan.
 - The signed-in teammate is still recorded as the person who acted.
-- Resurface / auto-plug / Growth features follow the **owner’s** plan.
+- Resurface / auto-plug / bulk tools follow the **owner’s** plan.
 - Composer, Posts, Calendar, Analytics, Inbox, and Bulk tools inside `/dashboard/teams/:teamId/*` use the **active workspace’s** connections.
 
 {/* SCREENSHOT: Team composer URL /dashboard/teams/:teamId/composer */}
@@ -186,7 +186,7 @@ Personal-only (always yours): `/dashboard/billing`, `settings`, `api-keys`, `fee
 
 ## Common mistakes
 
-- Expecting Starter/Growth to invite teammates → need **Pro** for collaborative teams.
+- Expecting Creator to invite teammates → need **Agency** (or legacy Pro/Max) for collaborative teams.
 - Thinking invites unlock one workspace only → invites are **per-team** (all workspaces).
 - Deleting the only collaborative workspace → delete the **team** instead.
 - Confusing **Billing** while in a team → Billing is always **your** subscription, not the team’s.
@@ -194,11 +194,11 @@ Personal-only (always yours): `/dashboard/billing`, `settings`, `api-keys`, `fee
 - Assuming moving a connection into a team you admin keeps **your** ownership → it belongs to the **team owner**.
 - Sharing one login instead of inviting → use invites so roles and audit stay clear.
 
-## When Pro lapses
+## When Agency lapses
 
 1. Owner: Teams UI shows collaboration **paused**; renew on [Billing](https://social0.app/dashboard/billing).
 2. Teammates: post/manage actions return permission errors until the owner renews.
-3. Invites: cannot send or accept new ones until Pro is active again.
+3. Invites: cannot send or accept new ones until the plan is active again.
 4. Owner can still use their own workspaces and Main for solo work.
 
 ---
@@ -208,8 +208,8 @@ Personal-only (always yours): `/dashboard/billing`, `settings`, `api-keys`, `fee
 **Why did accepting an invite open the team composer (not Main)?**  
 Accept activates the team’s default workspace so you land where collaboration happens.
 
-**Why can’t I invite on Starter/Growth?**  
-Collaborative teams require **Pro**. Starter/Growth can still create **solo** multi-workspaces.
+**Why can’t I invite on Creator?**  
+Collaborative teams require **Agency** (or legacy Pro/Max). Creator (and legacy Starter/Growth) can still create **solo** multi-workspaces.
 
 **Why can’t I delete this workspace?**  
 You can’t delete the **default** while other workspaces exist, and you can’t delete the **only** workspace of a collaborative team — delete the team instead.
@@ -218,12 +218,12 @@ You can’t delete the **default** while other workspaces exist, and you can’t
 Moving into a team workspace you admin assigns the connection to the **team owner**.
 
 **Why don’t I see Upgrade on Connections as a member?**  
-Upgrade/Billing CTAs only show if **you** can open Billing (personal). Team Pro is the **owner’s** subscription.
+Upgrade/Billing CTAs only show if **you** can open Billing (personal). Team access is the **owner’s** subscription.
 
-**What happens if the owner cancels Pro?**  
-Collaboration pauses for everyone. Owner keeps personal access; teammates cannot act until Pro is renewed.
+**What happens if the owner cancels Agency?**  
+Collaboration pauses for everyone. Owner keeps personal access; teammates cannot act until the plan is renewed.
 
-**Do members need their own Pro?**  
+**Do members need their own Agency plan?**  
 **No** — not to collaborate on the owner’s team. They need their own paid plan only for **their** Main / solo workspaces.
 
 **Are invites per-workspace or per-team?**  
