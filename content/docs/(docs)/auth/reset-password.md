@@ -13,7 +13,7 @@ After you request a password reset, we send a 6-digit code to your email. On the
 2. Enter the **6-digit code** from the email we sent (one digit per box, or paste the whole code).
 3. Enter your **new password** and type it again in **Confirm password**.
 4. Click **Reset password** (or **Submit**). If the code is valid and the passwords match, you’ll be taken to the sign-in page. You may see a “Password reset successful” message.
-5. Sign in with your email and your **new** password.
+5. Sign in with your email and your **new** password. Other devices are signed out.
 
 If the code is wrong or expired, you’ll see an error. Go back to the forgot-password page and request a new code.
 

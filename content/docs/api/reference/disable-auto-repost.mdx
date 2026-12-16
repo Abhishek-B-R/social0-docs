@@ -1,0 +1,18 @@
+---
+title: "Disable Auto-Repost"
+description: "DELETE /v1/posts/:id/auto-repost turns off the Auto-Repost schedule of a post so no further reposts run."
+icon: "DELETE"
+---
+
+## DELETE /v1/posts/:id/auto-repost
+
+Turn the schedule off. To resume it later, call [`PUT`](/docs/api/reference/set-auto-repost) with `"active": true`.
+
+**Auth:** Bearer API key (required)
+
+**204** on success. **404** `not_found` when the post has no Auto-Repost.
+
+```bash
+curl -X DELETE "https://api.social0.app/v1/posts/POST_UUID/auto-repost" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY"
+```

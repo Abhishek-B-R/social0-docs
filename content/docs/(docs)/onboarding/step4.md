@@ -1,21 +1,23 @@
 ---
-title: "Onboarding - You’re all set"
-description: "The final Social0 onboarding step: review what you set up, then head to the dashboard to create your first post and schedule it for later."
+title: "Onboarding - How will you post?"
+description: "The final Social0 onboarding step: choose whether you write posts yourself, have an AI agent post for you, or both."
 ---
 
 ## Overview
 
-After you connect your accounts and click **Next**, you’ll see a short “You’re all set” (or similar) screen. That’s the end of onboarding. From there you can go to the Dashboard and start creating posts.
+The last step asks **How will you post?**
 
-## What happens next
+## Your choices
 
-1. We’ll show a confirmation message.
-2. Click the button to go to the **Dashboard** (usually the Composer).
-3. Create your first post: type in the Composer, click **Continue**, pick your accounts, and publish or schedule.
+- **I’ll write posts myself** - Use the dashboard.
+- **My AI agent will post for me** - Social0 shows what you need to connect your assistant. See [MCP](/docs/mcp/quickstart) and [CLI](/docs/cli/quickstart).
+- **Both**
 
-You can open **Connections**, **Posts**, **Settings**, and **Billing** from the Dashboard anytime. If you skipped the plan or didn’t connect an account, you can do that from the Dashboard when you’re ready.
+Click **Finish setup**, or **Decide later**. You land on **Home**.
 
-## Tips
+## What’s next
 
-- Bookmark the Dashboard so you can get back quickly.
-- Use **Feedback** in the app to tell us what you’d like to see next.
+1. Click **New post** (or press **C**).
+2. Write your post, pick your accounts, and publish or schedule.
+
+Drafts your AI agent prepares for you show under **Needs review**.

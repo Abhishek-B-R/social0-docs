@@ -24,7 +24,7 @@ Agent flow:
 2. schedule_content({
      content: "Blog post goes live in the morning — thread in replies.",
      platforms: ["twitter_x"],
-     scheduled_at: "2026-08-04T09:00:00.000Z"
+     scheduled_at: "2027-08-03T09:00:00.000Z"
    })
 ```
 
@@ -72,7 +72,7 @@ publish_now({
 })
 ```
 
-**B — Structured parts (recommended for media per tweet):** use REST `metadata.twitterThread.parts` or the dashboard thread composer. MCP `platform_options` today covers disclosure flags (`madeWithAi`, `paidPartnership`) but not multi-part arrays — for rich threads with per-part media, use the dashboard or REST API.
+**B: Structured parts (recommended for media per tweet):** use REST `metadata.twitterThread.parts` or the dashboard thread composer. MCP `platform_options` for X covers `madeWithAi`, `paidPartnership` and `reply_settings`, but not multi-part arrays. For threads with media per part, use the dashboard or REST API.
 
 **C — Draft workflow:** `create_draft` → user reviews → `publish_post` — still one caption unless you use REST metadata.
 
@@ -109,18 +109,18 @@ One tool call per slot — no batch tool.
 2. schedule_content({
      content: "Monday motivation",
      platforms: ["twitter_x", "linkedin"],
-     scheduled_at: "2026-08-04T08:00:00.000Z"
+     scheduled_at: "2027-08-02T08:00:00.000Z"
    })
 3. schedule_content({
      content: "Mid-week product tip",
      platforms: ["instagram"],
      media: ["<media_id>"],
-     scheduled_at: "2026-08-06T14:00:00.000Z"
+     scheduled_at: "2027-08-04T14:00:00.000Z"
    })
 4. schedule_content({
      content: "Friday recap",
      platforms: ["threads", "bluesky"],
-     scheduled_at: "2026-08-08T16:00:00.000Z"
+     scheduled_at: "2027-08-06T16:00:00.000Z"
    })
 ```
 
@@ -146,7 +146,7 @@ On `partial`:
 - Read `errors` for failure reasons.
 - Do not invent new tracking IDs — use the one from step 2.
 
-TikTok in multi-platform jobs: set privacy via dashboard defaults or `platform_options.tiktok.privacy_level` — bare content may fail. See [TikTok settings](/docs/api/providers/tiktok).
+TikTok needs `platform_options.tiktok.privacy_level`, and Pinterest needs `platform_options.pinterest.board_id`. Without them those platforms fail. See [TikTok settings](/docs/api/providers/tiktok) and [Pinterest settings](/docs/api/providers/pinterest).
 
 ---
 
@@ -179,7 +179,7 @@ One post:
 get_post_analytics({ post_id: "<post_uuid>" })
 ```
 
-Live analytics networks today: X, Bluesky, YouTube, TikTok, Pinterest.
+Live analytics networks today: X, Bluesky, YouTube, TikTok, Pinterest, Facebook, Threads.
 
 ---
 
@@ -196,9 +196,9 @@ Live analytics networks today: X, Bluesky, YouTube, TikTok, Pinterest.
    })
 ```
 
-Do not invent `publication_id`. `hide` is Instagram + Facebook Pages only (not live in Inbox today).
+Do not invent `publication_id`. `hide` is Instagram and Facebook Pages only.
 
-Comments live: X, Bluesky, YouTube. TikTok and Pinterest have no comments inbox.
+Comments live: X, Bluesky, YouTube, Facebook, Threads. TikTok and Pinterest have no comments inbox.
 
 ---
 

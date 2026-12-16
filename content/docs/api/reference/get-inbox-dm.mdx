@@ -17,9 +17,10 @@ Messages in one conversation. **X and Bluesky only** today.
 | `conversationId` | path | Yes | From `GET /v1/inbox/dms` |
 | `account_id` | query | Yes | Connected account UUID |
 | `peer_id` | query | No | Only when the platform omits it |
+| `cursor` | query | No | `next_cursor` from the previous page; omit for the newest messages |
 | `fresh` | query | No | Bypass warm cache |
 
-**404** if the account is not in the personal pool.
+The response has `conversation`, `messages`, `next_cursor` and `has_more`. **404** `not_found` if the account or conversation is not found, **429** when the network rate limits the read.
 
 ### cURL
 

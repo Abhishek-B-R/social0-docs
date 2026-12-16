@@ -53,10 +53,9 @@ social0 publish -c "New look" -p instagram linkedin -m abc12345-...
 ```bash
 social0 upload ./reel.mp4 --json
 social0 publish -c "Behind the scenes" -p instagram tiktok -m <media-uuid>
-social0 status <tracking-id> --watch
 ```
 
-Always poll `social0 status` after video or multi-platform publishes.
+`publish` waits until every platform finishes, so video can take a while.
 
 ## Multiple media
 
@@ -65,24 +64,15 @@ social0 upload ./a.png ./b.png
 social0 publish -c "Carousel" -p instagram -m <id-1> <id-2>
 ```
 
-## Markdown front matter
+## Scheduling with media
 
-```markdown
----
-platforms:
-  - instagram
-media:
-  - abc12345-6789-...
----
-
-Caption goes here
-```
+`social0 schedule` has no `-m` flag. Use `publish` with `--schedule`:
 
 ```bash
-social0 publish post.md
+social0 publish -c "Launch" -p instagram -m <media-uuid> --schedule "tomorrow 9am"
 ```
 
-Upload first, paste the media UUID into front matter.
+Markdown files do not attach media: `social0 publish post.md` reads only `platforms`, `schedule` and the text.
 
 ## JSON / automation
 

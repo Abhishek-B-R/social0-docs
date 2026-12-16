@@ -27,7 +27,7 @@ About 10 minutes. social0-cf posts to your **personal profile**, not to Company 
    ```
 9. Copy the **Client ID** and **Primary Client Secret** from the Auth tab.
 10. In social0-cf, paste them into the **Client ID** and **Client Secret** fields for LinkedIn and save.
-11. Click **Connect account** and approve.
+11. Click **Connect LinkedIn** and approve.
 
 Scopes: `openid`, `profile` and `w_member_social`.
 
@@ -51,4 +51,4 @@ Scopes: `openid`, `profile` and `w_member_social`.
 - **"Invalid scope" or `unauthorized_scope_error`:** the product is not added to your app. Open the **Products** tab and add both products. The docs only list "Invalid scope".
 - **403 "ACCESS_DENIED":** the token lacks `w_member_social`. Add Share on LinkedIn, then disconnect and connect again. [Docs](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api).
 - **426 "NONEXISTENT_VERSION":** the API version has ended. Update social0-cf. [Docs](https://learn.microsoft.com/en-us/linkedin/marketing/error-responses).
-- **401 expired token:** after about 60 days, click **Reconnect** on the account.
+- **401 expired token:** after about 60 days, connect the account again with **Connect another LinkedIn account**.

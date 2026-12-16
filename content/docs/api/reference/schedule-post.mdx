@@ -1,12 +1,12 @@
 ---
 title: "Schedule Post"
-description: "POST /v1/posts/:id/schedule schedules an existing draft post for a future time or the next queue slot. Includes body fields and the response."
+description: "POST /v1/posts/:id/schedule schedules an existing draft, or moves a scheduled post, to a future time. Includes body fields and response."
 icon: "POST"
 ---
 
 ## POST /v1/posts/:id/schedule
 
-Schedule an existing post.
+Schedule a draft, or move a scheduled post to a new time. Uses one free post when scheduling a draft on the free plan.
 
 **Auth:** Bearer API key (required)
 
@@ -19,10 +19,14 @@ Schedule an existing post.
 }
 ```
 
-See [Scheduling & timezones](#scheduling--timezones) below.
+See [Scheduling and timezones](/docs/api/reference/create-and-schedule#scheduling--timezones). The time must be in the future and within 1 year.
 
 ### Response 200
 
-Returns the updated post with `status: "scheduled"`.
+```json
+{ "post_id": "uuid", "scheduled_at": "2026-07-15T10:00:00.000Z", "status": "scheduled" }
+```
+
+**400** `validation_error` for a bad time, wrong post state or free post limit. **404** `not_found`.
 
 ---

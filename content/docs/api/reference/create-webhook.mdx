@@ -34,12 +34,20 @@ Create a webhook subscription.
   "url": "https://your-server.com/webhooks/social0",
   "events": ["post.published", "post.failed"],
   "active": true,
-  "secret": "whsec_…",
+  "secret": "base64url-string",
   "created_at": "2026-07-11T14:00:00.000Z"
 }
 ```
 
 The `secret` is shown **once**. Store it immediately for signature verification.
+
+### Errors
+
+| HTTP | Code | When |
+|------|------|------|
+| 400 | `validation_error` | Missing fields, unknown event, or URL is not a public HTTPS URL |
+| 409 | `limit_exceeded` | Already at 20 webhooks |
+| 429 | `rate_limit_exceeded` | [Write budget](/docs/api/rate-limits) used up |
 
 ### cURL
 

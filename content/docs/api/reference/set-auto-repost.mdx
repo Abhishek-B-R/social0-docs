@@ -1,0 +1,43 @@
+---
+title: "Set Auto-Repost"
+description: "PUT /v1/posts/:id/auto-repost reposts your X post on an interval, and can change, pause or resume an existing schedule."
+icon: "PUT"
+---
+
+## PUT /v1/posts/:id/auto-repost
+
+Repost the post's X publication every `interval_hours`, up to `max_reposts` times. If a schedule exists, only the fields you send change.
+
+**Auth:** Bearer API key (required)
+
+Creator and Agency plans. X only. The post must be `published` or `partial`. Creating a schedule, or changing its interval, count or message, is allowed for 24 hours after publishing.
+
+### Request body
+
+All fields are optional.
+
+| Field | Type | Default on create | Description |
+|-------|------|-------------------|-------------|
+| `interval_hours` | number | `4` | 0.5 to 720 |
+| `max_reposts` | integer | `1` | 1 to 10 |
+| `message` | string or null | none | Up to 280 characters |
+| `active` | boolean | | `false` pauses, `true` resumes an existing schedule |
+
+### Response
+
+**201** when created, **200** when changed.
+
+```json
+{ "post_id": "uuid", "schedule_id": "uuid" }
+```
+
+**400** `validation_error` for plan, post state or the 24 hour window. **404** when the post is not found.
+
+### cURL
+
+```bash
+curl -X PUT "https://api.social0.app/v1/posts/POST_UUID/auto-repost" \
+  -H "Authorization: Bearer sk_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"interval_hours": 6, "max_reposts": 3}'
+```

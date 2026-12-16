@@ -1,84 +1,38 @@
 ---
-title: "Connections"
-description: "Connect, reconnect and remove social accounts in your main workspace or a team workspace, and see which platforms need extra setup steps."
+title: "Accounts"
+description: "Connect, reconnect and remove your social accounts, and fix sign-in or plan limit problems."
 ---
 
 ## Overview
 
-The **Connected Accounts** page (Connections) is where you link social accounts so you can publish from one place. You can connect multiple accounts per platform.
+The **Accounts** page is where you connect social accounts. You can connect several on each network. Accounts belong to the current [workspace](/docs/dashboard/workspaces).
 
-How many accounts you can connect depends on your plan (see [Plans](/docs/billing/plans)): **Free** up to **3**, **Creator** **15**, **Agency** **59** included (then $1/month per extra account). Legacy plans keep their old caps (Starter 5, Growth 15, Pro 50).
+How many you can have depends on your plan: **Free** 3, **Creator** 15, **Agency** 59 included (then $1 a month each for extras). Legacy plans keep their limits (Starter 5, Growth 15, Pro 50). See [Plans](/docs/billing/plans).
 
-### Main vs workspace
+Owners and Admins can connect and disconnect. Other [team roles](/docs/dashboard/teams#roles--permissions) can only view.
 
-Connections are **per-workspace**:
+## How to connect an account
 
-- **Main (personal)** — accounts with no team workspace selected
-- **Team / solo workspace** — accounts connected while that workspace is active
+1. Check you are in the right workspace.
+2. Click **Connect account** and pick a network.
+3. Sign in and approve. Bluesky uses your handle and an app password. Instagram can use Instagram login (Business or Creator accounts) or a Facebook Page.
+4. If asked, choose the [Facebook Page](/docs/dashboard/connections/facebook/select), [Instagram account](/docs/dashboard/connections/instagram/select) or [LinkedIn profile or pages](/docs/dashboard/connections/linkedin/select).
 
-The same platform can exist in Main and another workspace separately. Use the [Workspaces board](/docs/dashboard/workspaces) to **move** accounts between Main and workspaces without reconnecting.
+## The account list
 
-In a **collaborative team**, only **Owner** and **Admin** can connect, disconnect, reauth, or move. **Members** can view connections but cannot change them. Full matrix: [Teams & Workspaces](/docs/dashboard/teams#roles--permissions).
+Each row shows the account, its status, who added it and when it last posted. **Needs attention** filters to accounts with a problem.
 
-**For API and MCP:** connect accounts in the dashboard first, then use `GET /v1/accounts` or MCP `list_accounts`. Twitter/X and Bluesky must be connected in the dashboard. See [Connect accounts (API)](/docs/api/guides/connect-accounts) and [MCP](/docs/mcp).
+Open an account to:
 
-## How to open Connections
+- **Reconnect** or refresh the sign-in, or update a Bluesky app password.
+- Change its picture.
+- Set a default Pinterest board (or create one), TikTok defaults, or recheck X Premium.
+- **Disconnect** it.
 
-1. Switch to the right context with the **Workspace switcher** (Main or a team workspace).
-2. Open **Connections** in the sidebar, or go to `/dashboard/connections` (Main) or `/dashboard/teams/:teamId/connections` (team).
+## Problems
 
-After OAuth you’ll return to the same Connections URL you started from (including team URLs).
+- **Sign-in expired**: reconnect. Posts to it fail until then.
+- **Paused: over your plan's account limit**: upgrade or disconnect another account.
+- **That was a different account**: you signed in to another account while reconnecting. Sign in to the right one.
 
-## What you’ll see
-
-- **Account limit banner** — If you’ve hit your plan’s limit, an orange banner offers **Upgrade** to Billing. Upgrade CTAs only appear if **you** can access Billing (your personal plan). Teammates on someone else’s Agency team typically won’t see an Upgrade button here.
-- **Platform sections** — LinkedIn, Facebook, Bluesky, YouTube, Pinterest, Instagram, TikTok, X (Twitter), Threads — each with **Connect** (when allowed) and connected account pills.
-- **Connected account pills** — Profile picture or initial, username, **refresh** to renew, **X** to disconnect (Owner/Admin).
-- **Token expired / Reconnect** — Renew without removing the account.
-- **Token management** — May include **Refresh Twitter Premium Status**.
-- **Support** — Email **support@social0.app** if you’re stuck.
-
-## How to connect another account
-
-1. Confirm you’re in the correct workspace (Main or team).
-2. Click **Connect** for the platform.
-3. Sign in and approve permissions.
-4. If the platform asks you to choose (Facebook Page, Instagram, LinkedIn profile/pages), select and confirm.
-5. You’ll return to Connections with the new account in that workspace.
-
-Facebook / LinkedIn / Instagram-via-Facebook multi-select flows stay **workspace-scoped**.
-
-## Connection flow by platform
-
-- **Twitter/X** — Sign in and authorize. Connect again for another X account.
-- **Bluesky** — Sign in (or app password).
-- **LinkedIn** — Choose profile and/or company pages. See [Choose LinkedIn accounts](/docs/dashboard/connections/linkedin/select).
-- **Facebook** — Choose Page(s) (Pages only, not personal profiles). See [Choose Facebook Page](/docs/dashboard/connections/facebook/select).
-- **Instagram** — Direct Instagram OAuth or via Facebook Page. The Page picker flow: [Choose Instagram account](/docs/dashboard/connections/instagram/select).
-- **TikTok / YouTube / Pinterest / Threads** — Sign in and authorize as prompted.
-
-## Disconnect, refresh, or move
-
-- **Disconnect** — **X** on the account pill (Owner/Admin). Confirm when asked.
-- **Refresh / Reconnect** — Renew the token without removing history.
-- **Move** — On the [Workspaces board](/docs/dashboard/workspaces), move accounts between Main and workspaces. Moving into a team you admin assigns ownership to the **team owner**. Duplicate platform account in the destination → conflict error.
-
-## Tips
-
-- Reconnect expired accounts before retrying a failed post.
-- TikTok may show your creator name; that’s normal.
-- Members who need to connect accounts should ask an Owner/Admin, or get the Admin role.
-
-## Common questions
-
-**Q: Why can’t I click Connect?**  
-A: You’re on Free, you hit your plan’s account limit, or you’re a **Member** in a team workspace (view-only for connections).
-
-**Q: Why don’t I see Upgrade?**  
-A: Billing CTAs only show if you can open **your** Billing page. Team collaboration uses the **owner’s** Agency plan.
-
-**Q: Can the same account live in Main and a team workspace?**  
-A: Yes — connections are per-workspace. Moving into a workspace that already has that account shows an error.
-
-**Q: Why does it say “Token expired”?**  
-A: Click **Reconnect** or the refresh icon — you don’t need to disconnect first.
+To move an account between workspaces without reconnecting, see [Workspaces](/docs/dashboard/workspaces).

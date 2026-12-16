@@ -13,9 +13,11 @@ API keys are created in the dashboard under **Developer** ([`/dashboard/api-keys
 | Storage | Only the **hash** is stored server-side |
 | Visibility | Raw key shown **once** on create and regenerate |
 | Multiple keys | Supported — each has `name`, `prefix`, `last_used_at`, `created_at`, optional `expires_at` |
-| Revoked keys | Return `401` with `invalid_api_key` |
+| Revoked or expired keys | Return `401` with `invalid_api_key` |
 
-There are no API key **scopes** today — all keys are full-access. Scoped keys may be added in a future release.
+API keys have no scopes: every key has full access to your account. OAuth tokens from the hosted [MCP connector](/docs/mcp) do carry scopes, and a call outside them answers **403** `forbidden`. Those tokens work only through the MCP server, not directly against `api.social0.app`.
+
+To act inside a team workspace, add `workspace_id`. See [Workspaces](/docs/api/workspaces).
 
 For a fuller developer-apps overview (keys vs MCP OAuth, rotate/revoke, Node example), see [Developer apps](/docs/api/oauth).
 

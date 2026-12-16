@@ -5,7 +5,7 @@ description: "Enter the 6-digit code we emailed you to verify your address and f
 
 ## Overview
 
-When you sign up with email, we send a 6-digit verification code to your inbox. You enter that code on the verify-email page to confirm your email and finish sign-up. After that you’ll go to onboarding (plan, goal, connect accounts).
+When you sign up with email, we send a 6-digit verification code to your inbox. You enter that code on the verify-email page to confirm your email and finish sign-up. After that you’re signed in and go to [onboarding](/docs/onboarding). Codes expire after 10 minutes.
 
 ## How to verify your email
 

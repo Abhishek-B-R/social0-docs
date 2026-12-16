@@ -58,7 +58,11 @@ Full job snapshot (same as poll response):
 
 ### Late subscribers
 
-If the job is already `completed` or `failed` when you open the stream, you receive a single `done` event (no replay of historical progress chunks).
+If the job is already finished when you open the stream, you receive a single `done` event (no replay of historical progress chunks).
+
+### Limits
+
+Up to 5 streams open at once per user. A stream closes after 15 minutes. Over the limit returns **429**.
 
 ### JavaScript — SSE client
 

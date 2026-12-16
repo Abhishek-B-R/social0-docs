@@ -55,7 +55,7 @@ curl -s -X POST https://api.social0.app/v1/posts/publish \
 
 ## Step 4 — Poll until complete
 
-Poll `GET /v1/jobs/:trackingId` until `status` is `completed` or `failed`:
+Poll `GET /v1/jobs/:trackingId` until `status` is `completed`, `partial` or `failed`:
 
 ```bash
 curl -s https://api.social0.app/v1/jobs/TRACKING_ID \
@@ -96,7 +96,7 @@ async function waitForJob(trackingId) {
       headers: { Authorization: `Bearer ${KEY}` },
     });
     const job = await res.json();
-    if (job.status === "completed" || job.status === "failed") return job;
+    if (["completed", "partial", "failed"].includes(job.status)) return job;
     await new Promise((r) => setTimeout(r, 2000));
   }
 }

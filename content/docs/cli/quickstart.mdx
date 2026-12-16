@@ -78,7 +78,7 @@ social0 publish -c "New look" -p instagram -m <media-uuid>
 social0 schedule -c "Tomorrow launch" -p 1 2 -t "tomorrow 9am"
 ```
 
-Natural times that work: `tomorrow 9am`, `today 8pm`, `next monday`, `2026-08-01 14:00`, `in 2 hours`, `in 2 days at 3pm`. Times use your **local** wall-clock — set a default with `social0 config set defaultTimezone …` if needed.
+Natural times that work: `tomorrow 9am`, `today 8pm`, `next monday`, `2027-08-01 14:00`, `in 2 hours`, `in 2 days at 3pm`. Clock times are read in your Social0 dashboard timezone. To use another one, run `social0 config set defaultTimezone America/New_York`.
 
 ### Draft workflow
 
@@ -137,7 +137,7 @@ social0 inbox dms
 | Account aliases | Platform name (`twitter`) or numeric ID from `social0 accounts` |
 | Drafts | `post create` → draft; `post create --publish` → publish now |
 | Publish | `publish` accepts content flags, draft id, `latest`, `.md`, or stdin |
-| Status | After publish, `social0 status <tracking-id>` (add `--watch` to poll) |
+| Status | `publish` waits and prints each platform's result. With a tracking ID, `social0 status <tracking-id>` checks again |
 | Analytics | `social0 analytics` (overview), `accounts`, `post <id>` — live from networks |
 | Inbox | `social0 inbox` comments; `dms` / `dm` / `dm-reply` for X and Bluesky |
 
@@ -148,7 +148,8 @@ social0 inbox dms
 | `Not authenticated` | Run `social0 login` or set `SOCIAL0_API_KEY` |
 | Invalid key | Key must start with `sk_live_…` from [API keys](/docs/dashboard/api-keys) |
 | No connected accounts | [Connect platforms](/docs/dashboard/connections) in the dashboard first |
-| Ambiguous platform | Use the numeric account ID from `social0 accounts` |
+| Two accounts on one platform | Use the numeric account ID from `social0 accounts` |
+| TikTok or Pinterest publish fails | These need settings the CLI cannot send. See [Platform examples](/docs/cli/platform-examples#tiktok-tiktok) |
 | Short IDs fail on show/edit | Use the **full UUID** |
 | HTTP 429 | CLI retries automatically; wait or upgrade plan |
 | Auth / API looks broken | Run `social0 doctor` |

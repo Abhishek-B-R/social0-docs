@@ -24,7 +24,9 @@ Create and publish in one request.
 
 | Header | Required | Description |
 |--------|----------|-------------|
-| `Idempotency-Key` | Recommended | Safe retry |
+| `Idempotency-Key` | Recommended | [Safe retry](/docs/api/idempotency) |
+
+The body takes the same fields as [create draft](/docs/api/reference/create-draft).
 
 ### Response 202
 
@@ -36,6 +38,18 @@ Create and publish in one request.
   "stream_url": "/v1/jobs/{tracking_id}/stream"
 }
 ```
+
+A `warning` field means some accounts could not be queued. Retry them on the post rather than creating a new one.
+
+### Errors
+
+If nothing could be published, the post is not kept.
+
+| HTTP | Code | When |
+|------|------|------|
+| 400 | `validation_error` | Invalid body, accounts or media, or free post limit reached |
+| 429 | `rate_limit_exceeded` | [Publish budget](/docs/api/rate-limits) used up |
+| 503 | `internal_error` | Publishing service unreachable. Safe to retry |
 
 ### cURL
 

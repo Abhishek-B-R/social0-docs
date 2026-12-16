@@ -14,4 +14,8 @@ Delete a draft or scheduled post.
 
 Empty body on success. Triggers `post.deleted` webhook if configured.
 
+**400** `validation_error` when the post is not a draft or scheduled. **404** `not_found`.
+
+To delete several at once, use [bulk delete](/docs/api/reference/bulk-delete-posts).
+
 ---

@@ -13,8 +13,10 @@ Webhooks deliver real-time HTTP notifications when posts change state. Set them 
 |-------|------------|
 | `post.published` | All platforms finished; post status `published` or `partial` |
 | `post.failed` | All platforms failed |
-| `post.scheduled` | Post scheduled via API (`POST …/schedule` or `POST /v1/posts/schedule`) |
-| `post.deleted` | Draft or scheduled post deleted via API |
+| `post.scheduled` | A post was scheduled, from the API or the dashboard |
+| `post.deleted` | A post was deleted, from the API or the dashboard |
+
+`post.scheduled` data is `post_id` and `scheduled_at`. `post.deleted` data is `post_id`. A `webhook.test` event is sent only when you [test a webhook](/docs/api/reference/test-webhook). You can have up to 20 webhook endpoints.
 
 ## Setup (dashboard)
 
@@ -37,7 +39,7 @@ curl -X POST https://api.social0.app/v1/webhooks \
   }'
 ```
 
-The response includes `secret` once — store it immediately. See [Webhooks reference](/docs/api/reference/list-webhooks) for list, update, and delete endpoints.
+The response includes `secret` once, so store it immediately. See the [Webhooks reference](/docs/api/reference/list-webhooks) for list, get, update, delete, test and delivery log endpoints.
 
 ## Delivery format
 
@@ -51,7 +53,7 @@ The response includes `secret` once — store it immediately. See [Webhooks refe
 | Header | Description |
 |--------|-------------|
 | `X-Social0-Event` | Event type (e.g. `post.published`) |
-| `X-Social0-Delivery-Id` | UUID for this delivery |
+| `X-Social0-Delivery-Id` | UUID of the event, same as `id` in the body. Retries reuse it |
 | `X-Social0-Signature` | `t={unix_timestamp},v1={hex_hmac}` |
 
 **Payload shape:**
@@ -120,13 +122,17 @@ Always verify signatures before processing webhook payloads. Reject requests wit
 
 ## URL requirements
 
-- **HTTPS only** in production
+- **HTTPS only**
 - Must be a **public URL** (no localhost or private IPs)
-- Same SSRF rules as other outbound webhooks
+- Redirects are followed (up to 5) only to public addresses
 
 ## Retries
 
-The current implementation is fire-and-forget. Design your handler to be **idempotent** — the same event may theoretically be delivered more than once. Automatic retry policy will be documented when added.
+Answer with a 2xx status. Each attempt times out after 10 seconds.
+
+Social0 makes up to 3 attempts, waiting 1 second and then 3 seconds between them, when your endpoint times out, the connection fails, or it answers `408`, `425`, `429` or `5xx`. Other `4xx` answers are not retried. There are no later retries after the third attempt.
+
+Make your handler **idempotent** and use the delivery ID to ignore repeats. See what happened in the [delivery log](/docs/api/reference/list-webhook-deliveries).
 
 ## Related
 

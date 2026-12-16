@@ -5,48 +5,63 @@ description: "See which social networks you can connect to Social0, from Instagr
 
 ## Overview
 
-Social0 works with the main social platforms you use for content. Connect any of them from **Dashboard** → **Connections**, then choose which accounts get each post when you create or schedule.
+Social0 works with nine networks. Connect them from **Accounts** in the sidebar, then choose which accounts get each post.
 
 ## Supported platforms
 
-- **Twitter/X** - Text, image, video, thread, collection.
-- **Bluesky** - Text, image, video, thread.
-- **LinkedIn** - Text, image, video (personal profile and company pages).
-- **Threads** - Text, image, video, thread, collection.
-- **Instagram** - Image, video, collection (connected via a linked Facebook Page).
-- **Facebook** - Text, image, video (Pages only).
-- **YouTube** - Video only.
-- **TikTok** - Image, video. Posts may take a few minutes to show up.
-- **Pinterest** - Image, video.
+| Platform | Text | Image | Video | Thread | Collection |
+|----------|:----:|:-----:|:-----:|:------:|:----------:|
+| [X (Twitter)](/docs/platforms/twitter) | Yes | Yes | Yes | Yes | Yes |
+| [Bluesky](/docs/platforms/bluesky) | Yes | Yes | Yes | Yes | No |
+| [Threads](/docs/platforms/threads) | Yes | Yes | Yes | Yes | Yes |
+| [LinkedIn](/docs/platforms/linkedin) (personal profile) | Yes | Yes | Yes | No | No |
+| [Facebook](/docs/platforms/facebook) (Pages) | Yes | Yes | Yes | No | No |
+| [Instagram](/docs/platforms/instagram) (Business or Creator) | No | Yes | Yes | No | Yes |
+| [YouTube](/docs/platforms/youtube) | No | No | Yes | No | No |
+| [TikTok](/docs/platforms/tiktok) | No | Yes | Yes | No | No |
+| [Pinterest](/docs/platforms/pinterest) | No | Yes | Yes | No | No |
 
-Each platform has its own limits (e.g. video length, image size). The create flow will guide you. For details on connecting and limits for a specific platform, use the links below.
+Instagram also supports [stories](/docs/platforms/instagram). A collection is one post with several videos, or images and videos together.
+
+## Character and video limits
+
+| Platform | Characters | Longest video |
+|----------|-----------:|---------------|
+| X (Twitter) | 280 (25,000 with X Premium) | 2 min 20 s (5 minutes with X Premium) |
+| Bluesky | 300 | 3 minutes |
+| Threads | 500 | 5 minutes |
+| LinkedIn | 3,000 | 5 minutes |
+| Facebook | 63,206 | 5 minutes |
+| Instagram | 2,200 | 5 minutes |
+| YouTube | 5,000 (description) | 5 minutes |
+| TikTok | 4,000 for photos, 2,200 for video | 5 minutes, or less if TikTok limits your account |
+| Pinterest | 500 | 5 minutes |
+
+Social0 accepts videos under 5 minutes and up to 500 MB. Some networks take less: TikTok 72 MB, Bluesky 50 MB, LinkedIn and Pinterest about 40 MB.
+
+If your caption is too long for one network, Social0 warns you and trims it there. You can also write a different caption per network.
 
 ## Analytics and Inbox
 
-**Analytics** and **Inbox** are early access (flask in the sidebar). They follow a slow rollout: a platform only appears there once it is live. They do **not** share the same live set.
+**Analytics** and **Inbox** are early access (flask in the sidebar). A platform appears there once it is live.
 
-**Analytics live today:** Twitter/X, Bluesky, YouTube, TikTok, and Pinterest.
+- **Analytics:** X, Bluesky, Threads, Facebook, YouTube, TikTok, and Pinterest.
+- **Inbox comments:** X, Bluesky, Threads, Facebook, and YouTube.
+- **Inbox DMs:** X and Bluesky.
+- **Not live yet:** Instagram and LinkedIn. We're waiting on access from Meta and LinkedIn.
 
-**Inbox comments live today:** Twitter/X, Bluesky, and YouTube.
-
-**Inbox DMs live today:** Twitter/X and Bluesky.
-
-**Coming soon (Meta and LinkedIn):** Instagram, Facebook, Threads, and LinkedIn for analytics and for inbox where those networks support comments or DMs. We're waiting on access from Meta and LinkedIn.
-
-**Not comments in Inbox:** TikTok and Pinterest have no comments inbox (they still have Analytics). YouTube, Pinterest, Facebook, and Threads have no DMs here. TikTok DMs are not live.
-
-You can still connect every platform and publish as usual. See [Analytics](/docs/dashboard/analytics) and [Inbox](/docs/dashboard/inbox).
+TikTok and Pinterest have no comments inbox. See [Analytics](/docs/dashboard/analytics) and [Inbox](/docs/dashboard/inbox).
 
 ## How to connect a platform
 
-**Free** allows up to **3** connected accounts; paid plans raise that cap. To connect a platform:
+**Free** allows up to **3** connected accounts. Paid plans raise that cap.
 
-1. Go to **Dashboard** → **Connections**.
-2. Click **Connect** next to the platform you want.
-3. Sign in to that platform when prompted and approve the permissions.
-4. You’ll return to Social0 with the account connected.
+1. Open **Accounts** in the sidebar.
+2. Click **Connect account** and pick the network.
+3. Sign in to that network and approve the permissions.
+4. You return to Social0 with the account connected.
 
 ## Tips
 
-- You can connect multiple accounts for the same platform (e.g. two Twitter accounts) and choose which ones get each post.
-- If a platform isn’t in the list, we don’t support it yet. Check back or contact support.
+- You can connect several accounts on the same network (for example two X accounts) and choose which ones get each post.
+- If a network isn’t in the list, we don’t support it yet.

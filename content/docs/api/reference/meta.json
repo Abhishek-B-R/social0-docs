@@ -2,6 +2,7 @@
   "title": "API Reference",
   "pages": [
     "get-me",
+    "list-workspaces",
     "list-accounts",
     "connect-account",
     "delete-account",
@@ -15,6 +16,13 @@
     "schedule-post",
     "create-and-publish",
     "create-and-schedule",
+    "post-again",
+    "duplicate-post",
+    "bulk-delete-posts",
+    "set-auto-plug",
+    "cancel-auto-plug",
+    "set-auto-repost",
+    "disable-auto-repost",
     "get-job",
     "stream-job",
     "presign-media",
@@ -32,8 +40,11 @@
     "get-inbox-dm",
     "reply-to-dm",
     "list-webhooks",
+    "get-webhook",
     "create-webhook",
     "update-webhook",
-    "delete-webhook"
+    "delete-webhook",
+    "test-webhook",
+    "list-webhook-deliveries"
   ]
 }

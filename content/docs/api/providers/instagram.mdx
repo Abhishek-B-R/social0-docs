@@ -34,6 +34,9 @@ Most Instagram posts need **caption + media only**. Optional per-account metadat
 | `metadata.instagram.<uuid>.isTrialReel` | metadata | No | boolean | Publish as trial reel when supported |
 | `platform_options.instagram.coverImageUrl` | platform_options | No | string | Compiled into per-account metadata |
 | `platform_options.instagram.trialReel` | platform_options | No | boolean | Compiled into `isTrialReel` |
+| `platform_options.instagram.first_comment` | platform_options | No | string | Comment posted after publishing, up to 2,200 chars |
+| `platform_options.instagram.collaborators` | platform_options | No | string[] | Up to 3 usernames |
+| `platform_options.instagram.story` | platform_options | No | boolean | Publish as a story (one image or video, no caption) |
 
 \* Caption can be empty for media-only posts in some cases.  
 \*\* Instagram requires at least one image or video.
@@ -98,6 +101,7 @@ Carousel (collection):
 - **Via Facebook Page:** If you used the Page-linked connect flow, the Instagram account must be linked to that Page on Meta; wrong Page or missing link causes connect or publish failures.
 - **Reels:** Video posts are published as Reels when the media is video; use vertical aspect ratio for best results.
 - **Carousels:** Pass multiple media UUIDs in order; Instagram treats multi-image posts as carousels.
+- **Video format:** If Instagram rejects a video, export it as MP4 with H.264 video and AAC audio, 8-bit, not HDR.
 - **Processing delay:** Meta container processing can take 30–120 seconds after job acceptance; poll until terminal.
 - **Cover image:** `coverImageUrl` must be a valid `https:` URL (typically from your Social0 media CDN after upload).
 - **No text-only:** Instagram requires media — text-only posts will fail validation.

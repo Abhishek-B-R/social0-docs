@@ -9,8 +9,8 @@ The Feedback page lets you send suggestions, report issues, or ask questions dir
 
 ## How to open Feedback
 
-1. In the Dashboard, open the sidebar or menu.
-2. Click **Feedback**
+1. Open your account menu (or **More** on a phone).
+2. Click **Feedback & feature requests**.
 
 You’ll see the feedback board. If something doesn’t load, you may see a link to our feedback site (e.g. social0.canny.io) as a fallback.
 

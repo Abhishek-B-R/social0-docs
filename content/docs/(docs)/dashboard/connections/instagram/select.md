@@ -1,33 +1,21 @@
 ---
 title: "Choose Instagram account (via Facebook Page)"
-description: "After connecting, pick which Facebook Page and its linked Instagram account to use in Social0, and learn what to do if no account shows up."
+description: "Pick the Instagram account linked to your Facebook Page, and what to do if no account shows up."
 ---
 
 ## Overview
 
-Instagram posting in Social0 works through a linked **Facebook Page**. When you connect Instagram, you sign in with Facebook and then choose which Page (and its linked Instagram account) to use. You’ll see a list of Pages that have Instagram linked; pick one and confirm. That Instagram account will then appear in Social0 so you can send posts to it.
+You can connect Instagram with **Instagram login** or through a **Facebook Page**. With a Page, you pick which linked Instagram account to add.
 
-This flow is **workspace-scoped** — the account lands in the active workspace (Main or team). Only Owner/Admin can connect in a collaborative team. See [Connections](/docs/dashboard/connections).
+## How to choose
 
-## How to choose your Instagram account
+1. On [Accounts](/docs/dashboard/connections), click **Connect account**, choose Instagram, then the Facebook Page method.
+2. Sign in to Facebook and approve.
+3. Pick the account and confirm.
 
-1. In Social0, go to **Connections** and click **Connect** for Instagram.
-2. You’ll be asked to sign in to Facebook and approve permissions.
-3. On the next screen you’ll see a list of **Facebook Pages** that have an Instagram account linked. Each option may show the Page name and the linked Instagram username.
-4. Select the Page (and Instagram) you want to use.
-5. Click **Confirm** or **Connect**. You’ll return to Connections with that Instagram account added.
-
-If you have more than one Instagram account (each linked to a different Page), you can connect each one by going through the flow again and choosing a different Page.
-
-## Tips
-
-- The Instagram account must be linked to a Facebook Page. If you haven’t set that up yet, do it in Facebook or Instagram settings, then come back to Social0 to connect.
-- Only one Instagram account per Facebook Page. To use another Instagram account, connect its linked Page in a separate connection.
+For another account on a different Page, run the steps again.
 
 ## Common questions
 
-**Q: I don’t see my Instagram account.**  
-A: Make sure it’s linked to a Facebook Page and that you’re an admin on that Page. Only Pages you manage (with linked Instagram) will appear.
-
-**Q: Can I connect a second Instagram account?**  
-A: Yes. Connect again and choose the other Facebook Page that has the other Instagram account linked. Both will show in your Connections list.
+**Q: I don't see my Instagram account.**
+A: Make sure it is linked to a Facebook Page that you manage.

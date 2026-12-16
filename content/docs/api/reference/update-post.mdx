@@ -18,12 +18,18 @@ Any combination of:
 {
   "content": "Updated text",
   "platforms": ["account-uuid"],
-  "media": ["media-uuid"]
+  "media": ["media-uuid"],
+  "metadata": {},
+  "platform_options": {}
 }
 ```
 
+Only the fields you send change. `platforms` replaces the whole account list. To change the time of a scheduled post, use [schedule](/docs/api/reference/schedule-post).
+
 ### Response 200
 
-Returns the updated post object.
+Returns the post in the same shape as [get post](/docs/api/reference/get-post).
+
+**400** `validation_error` when the post is not a draft or scheduled, or a field is invalid. **404** `not_found`.
 
 ---

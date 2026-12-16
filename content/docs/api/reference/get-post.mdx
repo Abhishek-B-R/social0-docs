@@ -19,16 +19,24 @@ Get full post details including per-platform publication status.
   "status": "published",
   "scheduled_at": null,
   "created_at": "2026-07-11T14:00:00.000Z",
+  "failure_reason": null,
   "media_ids": ["media-uuid"],
+  "metadata": null,
   "platforms": [
     {
+      "publication_id": "uuid",
       "connected_account_id": "uuid",
       "platform": "linkedin",
       "status": "published",
+      "platform_post_id": "urn:li:share:123",
+      "platform_post_url": "https://www.linkedin.com/feed/update/urn:li:share:123",
+      "published_at": "2026-07-11T14:00:05.000Z",
       "error": null
     }
   ]
 }
 ```
+
+Post `status` is `draft`, `scheduled`, `publishing`, `published`, `partial` or `failed`. Each `platforms[].status` is `pending`, `publishing`, `published` or `failed`. **404** `not_found` when the post is not in this scope.
 
 ---

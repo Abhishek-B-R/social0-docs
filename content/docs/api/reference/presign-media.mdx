@@ -26,6 +26,8 @@ Get a presigned upload URL.
 | `content_type` | string | Yes | MIME type (`image/jpeg`, `video/mp4`, etc.) |
 | `size_bytes` | integer | Yes | File size in bytes |
 
+Images (`image/jpeg`, `image/png`, `image/gif`, `image/webp`) up to 50 MB. Video (`video/mp4`, `video/quicktime`, `video/webm`, `video/mov`) up to 500 MB. **400** `validation_error` for other types, larger files, or the free plan's daily upload cap. Presign and confirm share a budget of 400 calls per hour.
+
 ### Response 200
 
 ```json
