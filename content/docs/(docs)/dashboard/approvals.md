@@ -27,23 +27,24 @@ You can use **Copy link** to copy it again. **New link** replaces the old one, w
 
 ## What your client sees
 
-Your agency name and logo (see [Client reports](/docs/dashboard/client-report) to set them), the media, the caption, the networks, and the planned time. They can add their name, then either:
+Your agency name and logo (see [Client reports](/docs/dashboard/client-report) to set them), the media, the text for each network, every post of a thread, the networks, and the planned time. They can add their name, then either:
 
 - click **Approve**, or
 - click **Request changes**, type what to change, and click **Send changes**.
 
-Each link takes one answer.
+Each link takes one answer, and a new one if the post changes after that.
 
 ## Statuses
 
 - **Awaiting client**: no answer yet.
 - **Client approved**: they approved it.
 - **Changes requested**: they asked for edits. Read their note on the post.
+- **Needs approval again**: the post changed after they answered. Send the same link again.
 
 ## Tips
 
 - An approval does **not** publish or schedule anything. Schedule or publish the draft yourself when you are ready.
-- After you make changes, create a **New link** so your client can answer again.
+- After you make changes, send the same link again so your client can answer.
 
 ## Common questions
 
