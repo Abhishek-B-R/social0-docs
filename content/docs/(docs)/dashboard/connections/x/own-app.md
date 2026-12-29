@@ -1,13 +1,13 @@
 ---
 title: "Post to X through your own X app"
-description: "Agency plan: connect X accounts through your own X developer app, so X bills your app directly and Social0's X limits don't apply. Setup takes about 10 minutes."
+description: "Connect X accounts through your own X developer app, so X bills your app directly and Social0's X limits don't apply. Setup takes about 10 minutes."
 ---
 
 ## Overview
 
 By default, Social0 posts to X through **Social0's own X app**. That works for almost everyone, and you don't need to do anything.
 
-On the **Agency** plan you can instead connect X accounts through **your own X developer app**. Use it when:
+On any **paid plan** you can instead connect X accounts through **your own X developer app**. Use it when:
 
 - you post to X a lot, or post many links, and want no Social0 X limits on those accounts
 - you want X to bill you directly for your X usage
@@ -20,7 +20,7 @@ What changes for accounts connected through your app:
 
 You can switch any account back to Social0's X app at any time.
 
-**You need:** a Social0 Agency plan, an X account, and a payment method for X API credits. Only Owners and Admins of a workspace can set this up.
+**You need:** a paid Social0 plan, an X account, and a payment method for X API credits. Only Owners and Admins of a workspace can set this up.
 
 ## Step 1: Create an app in the X Developer Console
 
