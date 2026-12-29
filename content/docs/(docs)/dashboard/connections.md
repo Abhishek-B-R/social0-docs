@@ -18,7 +18,7 @@ Owners and Admins can connect and disconnect. Other [team roles](/docs/dashboard
 3. Sign in and approve. Bluesky uses your handle and an app password. Instagram can use Instagram login (Business or Creator accounts) or a Facebook Page.
 4. If asked, choose the [Facebook Page](/docs/dashboard/connections/facebook/select), [Instagram account](/docs/dashboard/connections/instagram/select) or [LinkedIn profile or pages](/docs/dashboard/connections/linkedin/select).
 
-**Agency:** you can also connect X accounts through your own X developer app, so X bills you directly and Social0's X limits don't apply. See [Post to X through your own X app](/docs/dashboard/connections/x/own-app).
+**Paid plans:** you can also connect X accounts through your own X developer app, so X bills you directly and Social0's X limits don't apply. See [Post to X through your own X app](/docs/dashboard/connections/x/own-app).
 
 ## The account list
 
