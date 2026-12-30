@@ -7,7 +7,7 @@ description: "Connect social accounts for use with the Social0 API: start the OA
 
 Most integrations should connect accounts in the dashboard, then use the API to list them.
 
-1. User opens [Dashboard → Connections](https://social0.app/dashboard/connections)
+1. User opens [Dashboard → Accounts](https://social0.app/dashboard/connections)
 2. Connect a platform (OAuth in browser, or Bluesky BYOK with handle + app password)
 3. Your integration calls `GET /v1/accounts` and uses returned `id` values in `platforms` when posting
 
@@ -36,7 +36,7 @@ Each account's `id` is a UUID like `550e8400-e29b-41d4-a716-446655440000`. Pass 
 
 These platforms **cannot** be connected via the API:
 
-- **Twitter/X** — requires OAuth 1.0a in a browser session. Connect via [Dashboard → Connections](/docs/dashboard/connections).
+- **Twitter/X** — requires OAuth 1.0a in a browser session. Connect via [Dashboard → Accounts](/docs/dashboard/connections).
 - **Bluesky** — uses BYOK (handle + app password) in the dashboard. `POST /v1/accounts/connect` returns **400** for these platforms.
 
 After connecting in the dashboard, list accounts via API as usual.
