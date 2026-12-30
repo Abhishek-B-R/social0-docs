@@ -40,7 +40,7 @@ export function buildPageMetadata({
   };
 
   return {
-    title: fullTitle,
+    title: { absolute: fullTitle }, // the root layout's template would add the site name again
     description,
     alternates: { canonical: url },
     robots: { index: true, follow: true },
