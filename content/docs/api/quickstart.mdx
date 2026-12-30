@@ -14,17 +14,17 @@ description: "Create a Social0 API key, list your connected accounts, and publis
 | Key prefix | `sk_live_` (legacy `s0_live_` still accepted) |
 | Interactive docs | [api.social0.app/docs](https://api.social0.app/docs) |
 | OpenAPI spec | [api.social0.app/openapi.json](https://api.social0.app/openapi.json) |
-| Dashboard: Developer | [social0.app/dashboard/api-keys](https://social0.app/dashboard/api-keys) |
+| Dashboard: API keys | [social0.app/dashboard/api-keys](https://social0.app/dashboard/api-keys) |
 
 ## Step 1 — Connect an account (dashboard)
 
-Open [Connections](https://social0.app/dashboard/connections) and connect LinkedIn (or another platform). You need at least one connected account before publishing.
+Open [Accounts](https://social0.app/dashboard/connections) and connect LinkedIn (or another platform). You need at least one connected account before publishing.
 
 Copy the account UUID from the API response in Step 3, or from your dashboard.
 
 ## Step 2 — Create an API key
 
-Go to **Developer** → [API Keys](https://social0.app/dashboard/api-keys) → **Create key** → copy `sk_live_…` (shown once).
+Go to **AI agents** → [API keys](https://social0.app/dashboard/api-keys) → **Create key** → copy `sk_live_…` (shown once).
 
 Store the key in an environment variable or secrets manager — never commit it to git.
 

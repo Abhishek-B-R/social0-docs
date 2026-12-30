@@ -5,7 +5,7 @@ description: "Fix errors when connecting a social account to Social0: invalid st
 
 ## Overview
 
-Connecting a social account always happens in the **dashboard** (or the platform’s OAuth screen opened from it). The CLI and MCP can **list** accounts and **publish** to connected accounts; they **cannot** complete platform OAuth for you. Use **Dashboard → Connections** (or `social0 accounts connect <platform>` which opens the dashboard link).
+Connecting a social account always happens in the **dashboard** (or the platform’s OAuth screen opened from it). The CLI and MCP can **list** accounts and **publish** to connected accounts; they **cannot** complete platform OAuth for you. Use **Dashboard → Accounts** (or `social0 accounts connect <platform>` which opens the dashboard link).
 
 Guide: [Connecting accounts](/docs/getting-started/connecting-accounts).
 
@@ -13,12 +13,12 @@ Guide: [Connecting accounts](/docs/getting-started/connecting-accounts).
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| `invalid_state` or "state mismatch" | Tab sat open too long, back button, or multiple connect tabs | Close extra tabs. Start **Connect** again from **Connections** |
+| `invalid_state` or "state mismatch" | Tab sat open too long, back button, or multiple connect tabs | Close extra tabs. Start **Connect** again from **Accounts** |
 | `invalid_grant` / token expired | Platform revoked or expired the token | **Disconnect** the account in Social0, then **Connect** and sign in again |
 | `fetch failed` / network error | Ad blocker, VPN, or platform outage | Disable blockers for social0.app and the platform domain; retry on a stable network |
 | Blank popup or immediate close | Popup blocked | Allow popups for social0.app; retry connect |
 | Connect succeeds but account missing | Wrong Facebook Page / Instagram link | See platform sections below |
-| "Expired" on Connections list | Refresh token failed | Disconnect and reconnect that account |
+| "Expired" on the Accounts page | Refresh token failed | Disconnect and reconnect that account |
 
 ## Reconnect flow (works for most platforms)
 

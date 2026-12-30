@@ -8,7 +8,7 @@ icon: "POST"
 
 Returns an OAuth **authorization URL** to open in a browser. Does **not** connect an account inside the API call — the user must complete OAuth in the browser; then `GET /v1/accounts` shows the new account.
 
-**Recommended flow:** connect once in [Dashboard → Connections](https://social0.app/dashboard/connections), then use `GET /v1/accounts` for UUIDs. Use this endpoint only if you build custom onboarding that redirects users to OAuth.
+**Recommended flow:** connect once in [Dashboard → Accounts](https://social0.app/dashboard/connections), then use `GET /v1/accounts` for UUIDs. Use this endpoint only if you build custom onboarding that redirects users to OAuth.
 
 **Auth:** Bearer API key (required)
 

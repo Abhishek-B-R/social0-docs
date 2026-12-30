@@ -10,7 +10,7 @@ This guide walks through listing accounts, optionally uploading media, publishin
 ## Prerequisites
 
 - API key from [Developer settings](/docs/dashboard/api-keys)
-- At least one connected account ([Connections](/docs/dashboard/connections))
+- At least one connected account ([Accounts](/docs/dashboard/connections))
 
 ## Step 1 — List accounts
 
@@ -128,7 +128,10 @@ const draft = await fetch("https://api.social0.app/v1/posts", {
 
 const pub = await fetch(`https://api.social0.app/v1/posts/${draft.id}/publish`, {
   method: "POST",
-  headers: { ...headers, "Idempotency-Key": crypto.randomUUID() },
+  headers: {
+    Authorization: headers.Authorization,
+    "Idempotency-Key": crypto.randomUUID(),
+  },
 }).then((r) => r.json());
 
 console.log(pub.tracking_id);
